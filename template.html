@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>GENSURAT Templates – Yayasan Darul Muttaqien</title>
+</head>
+<body>
+  <!-- =====================================================================
+       DEFINISI DATA TEMPLATE SURAT (18 TEMPLATE: 13 ASLI + 5 PENGAYAAN)
+       ===================================================================== -->
+  <script type="application/json" id="gensurat-templates-data">
+  {
+    "tunggakan": {
+      "id": "tunggakan",
+      "name": "Pemberitahuan Tunggakan Santri",
+      "shortName": "Tunggakan Santri",
+      "category": "Keuangan Santri",
+      "code": "KEU-SNT",
+      "icon": "wallet",
+      "signatureMode": "walikelas_mudir",
+      "fields": [
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: 1 (satu) lembar rekapitulasi" },
+        { "id": "perihal", "label": "Perihal Surat", "type": "text", "placeholder": "Contoh: Pemberitahuan & Rekapitulasi Tunggakan Keuangan Santri" },
+        { "id": "nama_santri", "label": "Nama Lengkap Santri", "type": "text", "placeholder": "Contoh: Ahmad Zaky Al-Fatih" },
+        { "id": "kelas_santri", "label": "Kelas / Marhalah", "type": "text", "placeholder": "Contoh: Kelas IV (Empat) MDTA" },
+        { "id": "nama_wali_santri", "label": "Nama Orang Tua / Wali Santri", "type": "text", "placeholder": "Contoh: Bapak Hendra Gunawan" },
+        { "id": "periode_rekap", "label": "Periode Rekapitulasi", "type": "text", "placeholder": "Contoh: Bulan Oktober – Desember 2026" },
+        { "id": "jumlah_minggu", "label": "Jumlah Minggu Tunggakan Iuran Mingguan (@ Rp10.000)", "type": "number", "placeholder": "Contoh: 6" },
+        { "id": "keterangan_mingguan", "label": "Keterangan Pekan Tunggakan", "type": "text", "placeholder": "Contoh: Pekan ke-1 Nov s.d. Pekan ke-2 Des 2026 (6 Minggu × Rp10.000)" },
+        { "id": "keuangan_lainnya", "label": "Rincian Keuangan Lainnya (Format per baris: Nama Biaya | Nominal | Keterangan)", "type": "textarea", "rows": 3, "placeholder": "Contoh:\nInfaq Buku Kitab & LKS | 45000 | Semester Ganjil 2026/2027\nUang Ujian / Imtihan | 25000 | Evaluasi Akhir Semester" },
+        { "id": "batas_pembayaran", "label": "Batas Waktu Pelunasan", "type": "text", "placeholder": "Contoh: Sabtu, 19 Desember 2026" },
+        { "id": "catatan_pembayaran", "label": "Catatan & Info Penyetoran (Bendahara / Wali Kelas)", "type": "textarea", "rows": 2, "placeholder": "Catatan cara pembayaran melalui Wali Kelas atau Bendahara Madrasah..." }
+      ],
+      "sampleData": {
+        "lampiran": "-",
+        "perihal": "Pemberitahuan & Rekapitulasi Tunggakan Keuangan Santri",
+        "nama_santri": "Ahmad Zaky Al-Fatih",
+        "kelas_santri": "Kelas IV (Empat) MDTA",
+        "nama_wali_santri": "Bapak/Ibu Orang Tua / Wali Santri Ahmad Zaky Al-Fatih",
+        "periode_rekap": "Bulan November s.d. Desember 2026",
+        "jumlah_minggu": "6",
+        "keterangan_mingguan": "6 Minggu × Rp10.000 (Pekan ke-1 Nov – Pekan ke-2 Des 2026)",
+        "keuangan_lainnya": "Kitab / Buku Pelajaran Diniyah | 45000 | Semester Ganjil 2026/2027\nAdministrasi Ujian / Imtihan | 25000 | Ujian Akhir Semester Ganjil",
+        "batas_pembayaran": "Sabtu, 19 Desember 2026",
+        "catatan_pembayaran": "Pembayaran dapat disetorkan langsung melalui Wali Kelas atau Bendahara Madrasah (Dziada) pada jam belajar madrasah. Apabila Bapak/Ibu telah melakukan pembayaran sebelum surat ini diterima, mohon konfirmasi dengan menunjukkan bukti kuitansi."
+      }
+    },
+
+    "izin_siswa": {
+      "id": "izin_siswa",
+      "name": "Surat Izin Siswa / Dispensasi Kegiatan",
+      "shortName": "Surat Izin Siswa",
+      "category": "Kesiswaan",
+      "code": "IZN-SIS",
+      "icon": "user-check",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: -" },
+        { "id": "perihal", "label": "Perihal Surat", "type": "text", "placeholder": "Contoh: Permohonan Izin Dispensasi Mengikuti Lomba" },
+        { "id": "nama_penerima", "label": "Kepada Yth. (Wali Kelas / Guru Mapel / Panitia)", "type": "text", "placeholder": "Contoh: Bapak/Ibu Guru Pengajar & Wali Kelas" },
+        { "id": "tempat_penerima", "label": "Tempat / Kedudukan", "type": "text", "placeholder": "Contoh: Tempat" },
+        { "id": "nama_siswa", "label": "Nama Lengkap Siswa", "type": "text", "placeholder": "Contoh: Muhammad Rizky Pratama" },
+        { "id": "nis_nisn", "label": "NIS / NISN", "type": "text", "placeholder": "Contoh: 20260412 / 0114829102" },
+        { "id": "kelas_siswa", "label": "Kelas", "type": "text", "placeholder": "Contoh: VIII A / Kelas XI IPA 1" },
+        { "id": "keperluan_izin", "label": "Keperluan / Alasan Izin", "type": "textarea", "rows": 2, "placeholder": "Contoh: Mewakili sekolah mengikuti Olimpiade Sains Tingkat Kabupaten..." },
+        { "id": "hari_tanggal_izin", "label": "Hari / Tanggal Izin", "type": "text", "placeholder": "Contoh: Selasa – Rabu, 8 – 9 Desember 2026" },
+        { "id": "waktu_izin", "label": "Waktu / Jam Pelajaran", "type": "text", "placeholder": "Contoh: Pukul 07.30 WIB s.d. Selesai" },
+        { "id": "penutup_izin", "label": "Keterangan Tambahan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Mohon agar siswa bersangkutan diberikan dispensasi kehadiran dan susulan tugas/ulangan." }
+      ],
+      "sampleData": {
+        "lampiran": "-",
+        "perihal": "Surat Izin / Dispensasi Kehadiran Siswa",
+        "nama_penerima": "Bapak/Ibu Dewan Guru Pengajar & Wali Kelas VIII A",
+        "tempat_penerima": "Tempat",
+        "nama_siswa": "Muhammad Rizky Pratama",
+        "nis_nisn": "242507018 / 0125489210",
+        "kelas_siswa": "VIII A (Delapan A)",
+        "keperluan_izin": "Mengikuti seleksi dan perlombaan Musabaqah Tilawatil Qur’an (MTQ) dan Cerdas Cermat Tingkat Kabupaten Ogan Ilir sebagai utusan resmi sekolah/madrasah.",
+        "hari_tanggal_izin": "Selasa s.d. Rabu, 8 – 9 Desember 2026",
+        "waktu_izin": "Pukul 07.30 WIB s.d. Selesai (Seluruh Jam Pelajaran)",
+        "penutup_izin": "Sehubungan dengan hal tersebut, kami mohon kepada Bapak/Ibu Guru pengajar agar berkenan memberikan izin dispensasi kehadiran serta kesempatan ujian/tugas susulan kepada siswa yang bersangkutan."
+      }
+    },
+
+    "aktif_belajar": {
+      "id": "aktif_belajar",
+      "name": "Surat Keterangan Aktif Belajar",
+      "shortName": "Ket. Aktif Belajar",
+      "category": "Kesiswaan",
+      "code": "SKAB",
+      "icon": "graduation-cap",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "nama_siswa", "label": "Nama Lengkap Siswa", "type": "text", "placeholder": "Contoh: Siti Nurhaliza" },
+        { "id": "nis_nisn", "label": "NIS / NISN", "type": "text", "placeholder": "Contoh: 232408045 / 0119283746" },
+        { "id": "ttl_siswa", "label": "Tempat, Tanggal Lahir", "type": "text", "placeholder": "Contoh: Tanjung Batu, 12 Mei 2012" },
+        { "id": "jenis_kelamin", "label": "Jenis Kelamin", "type": "text", "placeholder": "Contoh: Perempuan" },
+        { "id": "kelas_siswa", "label": "Kelas / Tingkat", "type": "text", "placeholder": "Contoh: IX (Sembilan) / XII IPS 2" },
+        { "id": "tahun_pelajaran", "label": "Tahun Pelajaran", "type": "text", "placeholder": "Contoh: 2026/2027" },
+        { "id": "nama_ortu", "label": "Nama Orang Tua / Wali", "type": "text", "placeholder": "Contoh: Bapak Abdul Rahman" },
+        { "id": "alamat_siswa", "label": "Alamat Lengkap", "type": "text", "placeholder": "Contoh: Desa Talang Pangeran, Kec. Pemulutan Barat, Kab. Ogan Ilir" },
+        { "id": "keperluan", "label": "Keperluan Surat", "type": "text", "placeholder": "Contoh: pengajuan Program Indonesia Pintar (PIP) / tunjangan anak" }
+      ],
+      "sampleData": {
+        "nama_siswa": "Siti Nurhaliza",
+        "nis_nisn": "242508045 / 0129384756",
+        "ttl_siswa": "Ogan Ilir, 14 Mei 2012",
+        "jenis_kelamin": "Perempuan",
+        "kelas_siswa": "IX B (Sembilan B)",
+        "tahun_pelajaran": "2026/2027",
+        "nama_ortu": "Bapak Abdul Rahman",
+        "alamat_siswa": "Desa Talang Pangeran, Kec. Pemulutan Barat, Kab. Ogan Ilir, Sumatera Selatan",
+        "keperluan": "persyaratan administrasi pengajuan Program Indonesia Pintar (PIP) dan kelengkapan berkas kependudukan"
+      }
+    },
+
+    "panggilan_ortu": {
+      "id": "panggilan_ortu",
+      "name": "Surat Panggilan Orang Tua / Wali",
+      "shortName": "Panggilan Orang Tua",
+      "category": "Bimbingan & Kesiswaan",
+      "code": "PGL-ORTU",
+      "icon": "phone-call",
+      "signatureMode": "walikelas_mudir",
+      "fields": [
+        { "id": "sifat_surat", "label": "Sifat Surat", "type": "text", "placeholder": "Contoh: Penting" },
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: -" },
+        { "id": "perihal", "label": "Perihal", "type": "text", "placeholder": "Contoh: Panggilan Orang Tua / Wali Siswa" },
+        { "id": "nama_ortu", "label": "Nama Orang Tua / Wali Siswa", "type": "text", "placeholder": "Contoh: Bapak/Ibu Orang Tua / Wali dari Muhammad Farhan" },
+        { "id": "alamat_ortu", "label": "Alamat / Tempat", "type": "text", "placeholder": "Contoh: Tempat" },
+        { "id": "nama_siswa", "label": "Nama Siswa", "type": "text", "placeholder": "Contoh: Muhammad Farhan" },
+        { "id": "kelas_siswa", "label": "Kelas", "type": "text", "placeholder": "Contoh: X (Sepuluh) / VIII B" },
+        { "id": "hari_tanggal", "label": "Hari / Tanggal Pertemuan", "type": "text", "placeholder": "Contoh: Kamis, 10 Desember 2026" },
+        { "id": "waktu", "label": "Waktu Pertemuan", "type": "text", "placeholder": "Contoh: Pukul 09.30 WIB" },
+        { "id": "tempat_pertemuan", "label": "Tempat Pertemuan", "type": "text", "placeholder": "Contoh: Ruang Bimbingan Konseling (BK) / Ruang Guru" },
+        { "id": "menghadap_kepada", "label": "Menghadap Kepada", "type": "text", "placeholder": "Contoh: Wali Kelas & Guru Bimbingan Konseling (BK)" },
+        { "id": "keperluan_panggilan", "label": "Keperluan / Pokok Pembahasan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Konsultasi perkembangan belajar dan kedisiplinan kehadiran siswa..." }
+      ],
+      "sampleData": {
+        "sifat_surat": "Penting",
+        "lampiran": "-",
+        "perihal": "Panggilan Orang Tua / Wali Siswa",
+        "nama_ortu": "Bapak/Ibu Orang Tua / Wali dari Muhammad Farhan",
+        "alamat_ortu": "Tempat",
+        "nama_siswa": "Muhammad Farhan",
+        "kelas_siswa": "VIII B (Delapan B)",
+        "hari_tanggal": "Kamis, 10 Desember 2026",
+        "waktu": "Pukul 09.30 WIB",
+        "tempat_pertemuan": "Ruang Guru / Ruang Bimbingan Konseling (BK)",
+        "menghadap_kepada": "Wali Kelas VIII B & Koordinator Kesiswaan",
+        "keperluan_panggilan": "Konsultasi dan koordinasi bersama terkait perkembangan prestasi akademik, kehadiran belajar, serta pembinaan kedisiplinan siswa di sekolah/madrasah."
+      }
+    },
+
+    "tugas_guru": {
+      "id": "tugas_guru",
+      "name": "Surat Tugas Guru / Tenaga Pendidik",
+      "shortName": "Surat Tugas Guru",
+      "category": "Kepegawaian",
+      "code": "STG-GR",
+      "icon": "award",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "dasar_tugas", "label": "Dasar Penugasan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Surat Undangan MGMP / Dinas Pendidikan / Program Kerja Sekolah..." },
+        { "id": "nama_guru", "label": "Nama Lengkap Guru (beserta Gelar)", "type": "text", "placeholder": "Contoh: Ust. Muhammad Awwabien, S.Pd" },
+        { "id": "nip_nuptk", "label": "NIP / NUPTK / NIG (Kosongkan/strip jika tidak ada)", "type": "text", "placeholder": "Contoh: 199408172020121004 atau -" },
+        { "id": "pangkat_gol", "label": "Jabatan / Guru Mata Pelajaran", "type": "text", "placeholder": "Contoh: Guru Mata Pelajaran Pendidikan Agama Islam / Wali Kelas" },
+        { "id": "uraian_tugas", "label": "Uraian / Nama Kegiatan Tugas", "type": "textarea", "rows": 2, "placeholder": "Contoh: Mengikuti Kegiatan Bimbingan Teknis Implementasi Kurikulum Merdeka..." },
+        { "id": "hari_tanggal_tugas", "label": "Hari / Tanggal Pelaksanaan", "type": "text", "placeholder": "Contoh: Jumat – Sabtu, 11 – 12 Desember 2026" },
+        { "id": "waktu_tugas", "label": "Waktu", "type": "text", "placeholder": "Contoh: Pukul 08.00 WIB s.d. Selesai" },
+        { "id": "tempat_tugas", "label": "Tempat / Lokasi Tugas", "type": "text", "placeholder": "Contoh: Aula Dinas Pendidikan Kab. Ogan Ilir" },
+        { "id": "catatan_laporan", "label": "Ketentuan Pelaporan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Setelah melaksanakan tugas agar segera melaporkan hasilnya kepada Kepala Sekolah/Madrasah." }
+      ],
+      "sampleData": {
+        "dasar_tugas": "Surat Undangan Musyawarah Guru Mata Pelajaran (MGMP) Nomor: 042/MGMP-PAI/XII/2026 tentang Workshop Penyusunan Perangkat Ajar Deep Learning.",
+        "nama_guru": "Ust. Muhammad Awwabien, S.Pd",
+        "nip_nuptk": "-",
+        "pangkat_gol": "Guru Mata Pelajaran & Koordinator Kurikulum",
+        "uraian_tugas": "Menghadiri dan berperan aktif sebagai peserta dalam kegiatan Workshop Penyusunan Modul Ajar Berbasis Deep Learning dan Asesmen Digital.",
+        "hari_tanggal_tugas": "Jumat, 11 Desember 2026",
+        "waktu_tugas": "Pukul 08.00 WIB s.d. Selesai",
+        "tempat_tugas": "Aula Pusat Layanan Pendidikan Kabupaten Ogan Ilir",
+        "catatan_laporan": "Setelah melaksanakan surat tugas ini, agar menyampaikan laporan tertulis dan perangkat hasil kegiatan kepada Kepala Sekolah/Mudir."
+      }
+    },
+
+    "undangan_walimurid": {
+      "id": "undangan_walimurid",
+      "name": "Surat Undangan Wali Murid / Orang Tua",
+      "shortName": "Undangan Wali Murid",
+      "category": "Hubungan Masyarakat",
+      "code": "UND-WM",
+      "icon": "users",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: -" },
+        { "id": "perihal", "label": "Perihal Undangan", "type": "text", "placeholder": "Contoh: Undangan Pertemuan Wali Murid & Pembagian Rapor Semester Ganjil" },
+        { "id": "nama_penerima", "label": "Kepada Yth.", "type": "text", "placeholder": "Contoh: Bapak/Ibu Orang Tua / Wali Murid Kelas VII, VIII, dan IX" },
+        { "id": "tempat_penerima", "label": "Tempat", "type": "text", "placeholder": "Contoh: Tempat" },
+        { "id": "paragraf_pembuka", "label": "Kalimat Pengantar", "type": "textarea", "rows": 2, "placeholder": "Kalimat pembuka undangan wali murid..." },
+        { "id": "hari_tanggal", "label": "Hari / Tanggal", "type": "text", "placeholder": "Contoh: Sabtu, 19 Desember 2026" },
+        { "id": "waktu", "label": "Waktu", "type": "text", "placeholder": "Contoh: Pukul 08.30 WIB s.d. Selesai" },
+        { "id": "tempat_kegiatan", "label": "Tempat", "type": "text", "placeholder": "Contoh: Aula Utama Yayasan Darul Muttaqien" },
+        { "id": "acara_agenda", "label": "Acara / Agenda Pertemuan", "type": "text", "placeholder": "Contoh: Sosialisasi Program Semester Genap & Pengambilan Rapor Hasil Belajar Siswa" },
+        { "id": "catatan_walimurid", "label": "Catatan Penting bagi Wali Murid", "type": "textarea", "rows": 2, "placeholder": "Contoh: Mohon hadir tepat waktu dan tidak diwakilkan." }
+      ],
+      "sampleData": {
+        "lampiran": "-",
+        "perihal": "Undangan Pertemuan Wali Murid & Pembagian Rapor Semester Ganjil",
+        "nama_penerima": "Bapak/Ibu Orang Tua / Wali Murid Seluruh Jenjang",
+        "tempat_penerima": "Tempat",
+        "paragraf_pembuka": "Assalamu’alaikum Warahmatullahi Wabarakatuh. Teriring doa semoga Bapak/Ibu senantiasa dalam lindungan Allah SWT dan sukses dalam menjalankan aktivitas sehari-hari.",
+        "hari_tanggal": "Sabtu, 19 Desember 2026",
+        "waktu": "Pukul 08.30 WIB s.d. Selesai",
+        "tempat_kegiatan": "Aula Utama Yayasan Darul Muttaqien Talang Pangeran",
+        "acara_agenda": "Silaturahmi Komite Sekolah, Evaluasi Program Belajar, & Pengambilan Buku Rapor Semester Ganjil TP 2026/2027",
+        "catatan_walimurid": "Mengingat pentingnya informasi pendidikan putra-putri Bapak/Ibu, dimohon kehadiran orang tua/wali secara langsung (tidak diwakilkan) dan berpakaian sopan."
+      }
+    },
+
+    "keterangan_kelulusan": {
+      "id": "keterangan_kelulusan",
+      "name": "Surat Keterangan Kelulusan (SKL)",
+      "shortName": "Ket. Kelulusan (SKL)",
+      "category": "Akademik & Kelulusan",
+      "code": "SKL",
+      "icon": "scroll-text",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "dasar_kelulusan", "label": "Dasar Keputusan Kelulusan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Berdasarkan Rapat Dewan Guru tentang Penentuan Kelulusan Tahun Pelajaran 2026/2027..." },
+        { "id": "nama_siswa", "label": "Nama Lengkap Siswa", "type": "text", "placeholder": "Contoh: Zahra Aulia Khairunnisa" },
+        { "id": "ttl_siswa", "label": "Tempat, Tanggal Lahir", "type": "text", "placeholder": "Contoh: Kayuagung, 22 Oktober 2008" },
+        { "id": "nama_ortu", "label": "Nama Orang Tua / Wali", "type": "text", "placeholder": "Contoh: Bapak H. Syamsul Bahri" },
+        { "id": "nis_nisn", "label": "NIS / NISN", "type": "text", "placeholder": "Contoh: 232410012 / 0087451239" },
+        { "id": "nomor_peserta", "label": "Nomor Peserta Ujian", "type": "text", "placeholder": "Contoh: 26-04-11-0012-8" },
+        { "id": "jurusan_kelas", "label": "Program / Kelas Akhir", "type": "text", "placeholder": "Contoh: Kelas XII / Tingkat Akhir Madrasah" },
+        { "id": "status_kelulusan", "label": "Status Kelulusan", "type": "text", "placeholder": "Contoh: LULUS" },
+        { "id": "nilai_rata", "label": "Nilai Rata-rata Ujian / Ijazah", "type": "text", "placeholder": "Contoh: 88,45 (Delapan Puluh Delapan Koma Empat Lima)" },
+        { "id": "catatan_skl", "label": "Keterangan Berlaku SKL", "type": "textarea", "rows": 2, "placeholder": "Contoh: Surat Keterangan Kelulusan ini berlaku sementara sampai diterbitkannya Ijazah asli." }
+      ],
+      "sampleData": {
+        "dasar_kelulusan": "Berdasarkan kriteria kelulusan satuan pendidikan serta hasil Rapat Pleno Dewan Guru Yayasan Darul Muttaqien pada tanggal 5 Mei 2026, Kepala Sekolah/Madrasah menerangkan bahwa:",
+        "nama_siswa": "Zahra Aulia Khairunnisa",
+        "ttl_siswa": "Kayuagung, 22 Oktober 2008",
+        "nama_ortu": "Bapak H. Syamsul Bahri",
+        "nis_nisn": "232410012 / 0087451239",
+        "nomor_peserta": "02-114-0012-8",
+        "jurusan_kelas": "Kelas XII (Dua Belas)",
+        "status_kelulusan": "L U L U S",
+        "nilai_rata": "88,45 (Predikat: Sangat Baik)",
+        "catatan_skl": "Surat Keterangan Kelulusan ini bersifat sementara dan dapat dipergunakan untuk pendaftaran pendidikan ke jenjang yang lebih tinggi hingga diterbitkannya Ijazah asli."
+      }
+    },
+
+    "rekomendasi_siswa": {
+      "id": "rekomendasi_siswa",
+      "name": "Surat Rekomendasi Siswa",
+      "shortName": "Rekomendasi Siswa",
+      "category": "Kesiswaan & Prestasi",
+      "code": "REK-SIS",
+      "icon": "thumbs-up",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "nama_siswa", "label": "Nama Lengkap Siswa", "type": "text", "placeholder": "Contoh: Naufal Ibadurrahman" },
+        { "id": "nis_nisn", "label": "NIS / NISN", "type": "text", "placeholder": "Contoh: 242511029 / 0098123411" },
+        { "id": "ttl_siswa", "label": "Tempat, Tanggal Lahir", "type": "text", "placeholder": "Contoh: Palembang, 03 Maret 2010" },
+        { "id": "kelas_siswa", "label": "Kelas", "type": "text", "placeholder": "Contoh: XI (Sebelas)" },
+        { "id": "tujuan_rekomendasi", "label": "Tujuan / Program Rekomendasi", "type": "text", "placeholder": "Contoh: Pendaftaran Beasiswa Prestasi / Seleksi Olimpiade / Duta Pelajar" },
+        { "id": "alasan_rekomendasi", "label": "Uraian Pertimbangan & Prestasi Siswa", "type": "textarea", "rows": 3, "placeholder": "Jelaskan sikap, prestasi akademik/non-akademik, dan kelayakan siswa..." },
+        { "id": "penutup_rekomendasi", "label": "Kalimat Penutup", "type": "textarea", "rows": 2, "placeholder": "Contoh: Demikian surat rekomendasi ini dibuat untuk dipergunakan sebagaimana mestinya." }
+      ],
+      "sampleData": {
+        "nama_siswa": "Naufal Ibadurrahman",
+        "nis_nisn": "242511029 / 0098123411",
+        "ttl_siswa": "Palembang, 03 Maret 2010",
+        "kelas_siswa": "XI (Sebelas)",
+        "tujuan_rekomendasi": "Seleksi Beasiswa Pelajar Berprestasi dan Kepemimpinan Muda Tahun 2026",
+        "alasan_rekomendasi": "Selama menempuh pendidikan di lembaga kami, yang bersangkutan menunjukkan prestasi akademik yang sangat baik (peringkat 3 besar kelas), aktif dalam organisasi kesiswaan (OSIS/Rohis), memiliki akhlak terpuji, disiplin tinggi, serta tidak pernah melakukan pelanggaran tata tertib sekolah.",
+        "penutup_rekomendasi": "Oleh karena itu, kami memberikan rekomendasi penuh kepada siswa tersebut untuk mengikuti program yang dimaksud. Demikian surat rekomendasi ini dibuat dengan sebenarnya."
+      }
+    },
+
+    "pemberitahuan_kegiatan": {
+      "id": "pemberitahuan_kegiatan",
+      "name": "Surat Pemberitahuan Kegiatan Sekolah",
+      "shortName": "Pemberitahuan Kegiatan",
+      "category": "Administrasi Umum",
+      "code": "PBT-KEG",
+      "icon": "megaphone",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: 1 (satu) lembar jadwal kegiatan" },
+        { "id": "perihal", "label": "Perihal Pemberitahuan", "type": "text", "placeholder": "Contoh: Pemberitahuan Pelaksanaan Class Meeting & Libur Semester Ganjil" },
+        { "id": "nama_penerima", "label": "Kepada Yth.", "type": "text", "placeholder": "Contoh: Bapak/Ibu Orang Tua / Wali Siswa" },
+        { "id": "tempat_penerima", "label": "Tempat", "type": "text", "placeholder": "Contoh: Tempat" },
+        { "id": "latar_kegiatan", "label": "Pengantar / Dasar Kegiatan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Sehubungan dengan telah selesainya Penilaian Akhir Semester (PAS) Ganjil..." },
+        { "id": "nama_kegiatan", "label": "Nama Kegiatan", "type": "text", "placeholder": "Contoh: Pekan Olahraga & Seni Antar Kelas (Class Meeting) dan Libur Semester" },
+        { "id": "waktu_pelaksanaan", "label": "Hari / Tanggal Pelaksanaan", "type": "text", "placeholder": "Contoh: Senin s.d. Kamis, 14 – 17 Desember 2026" },
+        { "id": "tempat_kegiatan", "label": "Tempat / Lokasi", "type": "text", "placeholder": "Contoh: Lingkungan Kampus Yayasan Darul Muttaqien" },
+        { "id": "ketentuan_kegiatan", "label": "Rincian Informasi / Ketentuan Bagi Siswa", "type": "textarea", "rows": 3, "placeholder": "Tuliskan poin-poin ketentuan pakaian, jadwal masuk kembali, dll..." }
+      ],
+      "sampleData": {
+        "lampiran": "-",
+        "perihal": "Pemberitahuan Kegiatan Class Meeting, Pembagian Rapor, & Libur Semester Ganjil",
+        "nama_penerima": "Bapak/Ibu Orang Tua / Wali Siswa",
+        "tempat_penerima": "Tempat",
+        "latar_kegiatan": "Assalamu’alaikum Warahmatullahi Wabarakatuh. Sehubungan dengan telah berakhirnya pelaksanaan Ujian Akhir Semester (UAS) Ganjil Tahun Pelajaran 2026/2027, bersama ini kami sampaikan jadwal kegiatan akhir semester sebagai berikut:",
+        "nama_kegiatan": "Pekan Kreativitas Santri (Class Meeting) & Libur Akhir Semester Ganjil",
+        "waktu_pelaksanaan": "Senin, 14 Desember 2026 s.d. Sabtu, 2 Januari 2027",
+        "tempat_kegiatan": "Lingkungan Sekolah / Madrasah Darul Muttaqien",
+        "ketentuan_kegiatan": "1. Tanggal 14 – 17 Desember 2026: Kegiatan Class Meeting (siswa hadir mengenakan seragam olahraga).\n2. Tanggal 19 Desember 2026: Pembagian Rapor Semester Ganjil kepada Orang Tua/Wali.\n3. Tanggal 21 Desember 2026 – 2 Januari 2027: Libur Semester Ganjil.\n4. Senin, 4 Januari 2027: Kegiatan Belajar Mengajar (KBM) Semester Genap dimulai kembali seperti biasa."
+      }
+    },
+
+    "undangan": {
+      "id": "undangan",
+      "name": "Surat Undangan Rapat Dewan Guru",
+      "shortName": "Undangan Rapat",
+      "category": "Administrasi Umum",
+      "code": "UND",
+      "icon": "calendar-check",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: 1 (satu) lembar atau -" },
+        { "id": "perihal", "label": "Perihal", "type": "text", "placeholder": "Contoh: Undangan Rapat Koordinasi Dewan Asatidz" },
+        { "id": "nama_penerima", "label": "Nama / Pihak Penerima", "type": "text", "placeholder": "Contoh: Bapak/Ibu Dewan Guru & Pengurus Madrasah" },
+        { "id": "tempat_penerima", "label": "Tempat / Kedudukan Penerima", "type": "text", "placeholder": "Contoh: Tempat" },
+        { "id": "paragraf_pembuka", "label": "Paragraf Pembuka", "type": "textarea", "rows": 2, "placeholder": "Kalimat pengantar undangan..." },
+        { "id": "hari_tanggal", "label": "Hari / Tanggal Pelaksanaan", "type": "text", "placeholder": "Contoh: Senin, 14 Desember 2026" },
+        { "id": "waktu", "label": "Waktu Pelaksanaan", "type": "text", "placeholder": "Contoh: Pukul 14.00 WIB s.d. Selesai" },
+        { "id": "tempat_kegiatan", "label": "Tempat Pelaksanaan", "type": "text", "placeholder": "Contoh: Ruang Majelis Guru Darul Muttaqien" },
+        { "id": "agenda", "label": "Agenda Rapat", "type": "text", "placeholder": "Contoh: Evaluasi Pembelajaran & Persiapan Pembagian Rapor" },
+        { "id": "catatan_tambahan", "label": "Catatan / Penutup Tambahan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Mengingat pentingnya acara ini, dimohon hadir tepat waktu." }
+      ],
+      "sampleData": {
+        "lampiran": "-",
+        "perihal": "Undangan Rapat Evaluasi & Persiapan Pembagian Rapor",
+        "nama_penerima": "Bapak/Ibu Dewan Guru & Staf Administrasi",
+        "tempat_penerima": "Tempat",
+        "paragraf_pembuka": "Assalamu’alaikum Warahmatullahi Wabarakatuh. Semoga Allah SWT senantiasa melimpahkan rahmat dan taufik-Nya kepada kita dalam menjalankan amanah pendidikan.",
+        "hari_tanggal": "Senin, 14 Desember 2026",
+        "waktu": "14.00 WIB s.d. Selesai",
+        "tempat_kegiatan": "Ruang Majelis Guru Darul Muttaqien",
+        "agenda": "Evaluasi Ujian Semester Ganjil, Rekap Nilai Rapor, & Persiapan Semester Genap",
+        "catatan_tambahan": "Mengingat pentingnya agenda rapat tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat pada waktunya."
+      }
+    },
+
+    "tugas": {
+      "id": "tugas",
+      "name": "Surat Tugas Umum / Staf",
+      "shortName": "Surat Tugas Umum",
+      "category": "Kepegawaian",
+      "code": "STG",
+      "icon": "briefcase",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "dasar_tugas", "label": "Dasar Penugasan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Program Kerja Sekolah/Madrasah Tahun Pelajaran 2026/2027" },
+        { "id": "nama_pegawai", "label": "Nama Pegawai / Staf Ditugaskan", "type": "text", "placeholder": "Contoh: Ust. Muhammad Awwabien, S.Pd" },
+        { "id": "jabatan_pegawai", "label": "Jabatan / Amanah Tugas", "type": "text", "placeholder": "Contoh: Operator Sekolah / Staf Tata Usaha" },
+        { "id": "maksud_tugas", "label": "Maksud / Uraian Tugas", "type": "textarea", "rows": 2, "placeholder": "Contoh: Melakukan sinkronisasi data EMIS / Dapodik..." },
+        { "id": "waktu_tugas", "label": "Hari / Tanggal Tugas", "type": "text", "placeholder": "Contoh: Rabu, 16 Desember 2026" },
+        { "id": "lokasi_tugas", "label": "Lokasi / Tempat Tujuan", "type": "text", "placeholder": "Contoh: Kantor Kementerian Agama / Dinas Pendidikan Kab. Ogan Ilir" },
+        { "id": "ketentuan_pelaporan", "label": "Ketentuan Pelaporan", "type": "textarea", "rows": 2, "placeholder": "Contoh: Setelah melaksanakan tugas agar menyampaikan laporan kepada Pimpinan." }
+      ],
+      "sampleData": {
+        "dasar_tugas": "Program Kerja Tata Usaha dan Pengelolaan Sistem Informasi Pendidikan Tahun Pelajaran 2026/2027.",
+        "nama_pegawai": "Ust. Muhammad Awwabien, S.Pd",
+        "jabatan_pegawai": "Operator Data & Staf Administrasi Sekolah",
+        "maksud_tugas": "Melakukan verifikasi, validasi, dan pemutakhiran data peserta didik serta pendidik pada sistem pendataan pendidikan kabupaten.",
+        "waktu_tugas": "Rabu, 16 Desember 2026",
+        "lokasi_tugas": "Kantor Kementerian Agama / Dinas Pendidikan Kabupaten Ogan Ilir",
+        "ketentuan_pelaporan": "Setelah selesai melaksanakan tugas ini, agar menyampaikan laporan hasil kegiatan kepada Kepala Sekolah/Mudir."
+      }
+    },
+
+    "keterangan": {
+      "id": "keterangan",
+      "name": "Surat Keterangan Umum",
+      "shortName": "Ket. Umum Santri",
+      "category": "Kesiswaan",
+      "code": "SKT",
+      "icon": "file-badge",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "nama_subjek", "label": "Nama Lengkap Siswa / Santri", "type": "text", "placeholder": "Contoh: Aisyah Putri Ramadhani" },
+        { "id": "kelas_subjek", "label": "Kelas / Marhalah", "type": "text", "placeholder": "Contoh: Kelas V (Lima)" },
+        { "id": "ttl_subjek", "label": "Tempat, Tanggal Lahir", "type": "text", "placeholder": "Contoh: Ogan Ilir, 18 Agustus 2015" },
+        { "id": "nama_ortu", "label": "Nama Orang Tua / Wali", "type": "text", "placeholder": "Contoh: Bapak Sulaiman" },
+        { "id": "alamat_subjek", "label": "Alamat Tempat Tinggal", "type": "text", "placeholder": "Contoh: Desa Talang Pangeran, Kec. Pemulutan Barat" },
+        { "id": "isi_keterangan", "label": "Isi Keterangan Resmi", "type": "textarea", "rows": 3, "placeholder": "Jelaskan isi keterangan..." },
+        { "id": "tujuan_keterangan", "label": "Keperluan Surat Keterangan", "type": "text", "placeholder": "Contoh: kelengkapan administrasi kependudukan" }
+      ],
+      "sampleData": {
+        "nama_subjek": "Aisyah Putri Ramadhani",
+        "kelas_subjek": "Kelas V (Lima)",
+        "ttl_subjek": "Ogan Ilir, 18 Agustus 2015",
+        "nama_ortu": "Bapak Sulaiman",
+        "alamat_subjek": "Desa Talang Pangeran, Kec. Pemulutan Barat, Kab. Ogan Ilir",
+        "isi_keterangan": "Adalah benar merupakan peserta didik yang berkelakuan baik, tidak pernah terlibat pelanggaran tata tertib, dan aktif mengikuti kegiatan pendidikan di lembaga kami.",
+        "tujuan_keterangan": "kelengkapan administrasi dan persyaratan pendaftaran lomba keagamaan"
+      }
+    },
+
+    "permohonan": {
+      "id": "permohonan",
+      "name": "Surat Permohonan",
+      "shortName": "Surat Permohonan",
+      "category": "Administrasi Umum",
+      "code": "PRM",
+      "icon": "send",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "lampiran", "label": "Lampiran", "type": "text", "placeholder": "Contoh: 1 (satu) berkas proposal" },
+        { "id": "perihal", "label": "Perihal Permohonan", "type": "text", "placeholder": "Contoh: Permohonan Bantuan Sarana Pendidikan" },
+        { "id": "nama_penerima", "label": "Kepada Yth. (Nama / Jabatan)", "type": "text", "placeholder": "Contoh: Pimpinan Instansi / Donatur" },
+        { "id": "tempat_penerima", "label": "Kota / Alamat Penerima", "type": "text", "placeholder": "Contoh: Tempat" },
+        { "id": "latar_belakang", "label": "Latar Belakang Permohonan", "type": "textarea", "rows": 3, "placeholder": "Jelaskan maksud pengajuan permohonan..." },
+        { "id": "rincian_permohonan", "label": "Rincian / Detail yang Dimohonkan", "type": "textarea", "rows": 3, "placeholder": "Tuliskan rincian permohonan..." },
+        { "id": "penutup_harapan", "label": "Kalimat Harapan / Konfirmasi", "type": "textarea", "rows": 2, "placeholder": "Contoh: Besar harapan kami agar permohonan ini dapat dikabulkan." }
+      ],
+      "sampleData": {
+        "lampiran": "1 (satu) berkas",
+        "perihal": "Permohonan Dukungan Kegiatan Peringatan Hari Besar Islam & Imtihan",
+        "nama_penerima": "Bapak/Ibu Dermawan & Wali Santri",
+        "tempat_penerima": "Tempat",
+        "latar_belakang": "Dalam rangka meningkatkan semangat belajar dan syiar Islam di lingkungan Yayasan Darul Muttaqien, kami bermaksud menyelenggarakan kegiatan Imtihan Akhir Semester dan Haflah Akhirussanah.",
+        "rincian_permohonan": "Sehubungan dengan hal tersebut, kami mengajukan permohonan partisipasi dan dukungan moril maupun materil demi kelancaran acara yang insya Allah akan dilaksanakan pada:\nHari/Tanggal : Minggu, 27 Desember 2026\nWaktu : Pukul 08.00 WIB s.d. Selesai\nTempat : Halaman Yayasan Darul Muttaqien Talang Pangeran",
+        "penutup_harapan": "Besar harapan kami Bapak/Ibu berkenan memberikan dukungan demi suksesnya kegiatan pendidikan tersebut."
+      }
+    },
+
+    "berkelakuan_baik": {
+      "id": "berkelakuan_baik",
+      "name": "Surat Keterangan Berkelakuan Baik",
+      "shortName": "Ket. Berkelakuan Baik",
+      "category": "Kesiswaan",
+      "code": "SKBB",
+      "icon": "shield-check",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "nama_siswa", "label": "Nama Lengkap Siswa / Santri", "type": "text", "placeholder": "Contoh: Rizky Ramadan" },
+        { "id": "nis_nisn", "label": "NIS / NISN", "type": "text", "placeholder": "Contoh: 232409014 / 0114567890" },
+        { "id": "ttl_siswa", "label": "Tempat, Tanggal Lahir", "type": "text", "placeholder": "Contoh: Talang Pangeran, 09 September 2011" },
+        { "id": "kelas_siswa", "label": "Kelas / Marhalah", "type": "text", "placeholder": "Contoh: Kelas VI (Enam) / IX A" },
+        { "id": "tahun_pelajaran", "label": "Tahun Pelajaran", "type": "text", "placeholder": "Contoh: 2026/2027" },
+        { "id": "alamat_siswa", "label": "Alamat Lengkap", "type": "text", "placeholder": "Contoh: Desa Talang Pangeran, Kec. Teluk Gelam, Kab. OKI" },
+        { "id": "uraian_perilaku", "label": "Catatan Akhlak, Kedisiplinan & Tata Tertib", "type": "textarea", "rows": 2, "placeholder": "Contoh: Berperilaku sopan, menghormati guru dan sesama, serta tidak pernah melanggar tata tertib..." },
+        { "id": "keperluan", "label": "Keperluan Surat", "type": "text", "placeholder": "Contoh: persyaratan pendaftaran sekolah lanjutan / beasiswa" }
+      ],
+      "sampleData": {
+        "nama_siswa": "Rizky Ramadan",
+        "nis_nisn": "232409014 / 0114567890",
+        "ttl_siswa": "Talang Pangeran, 09 September 2011",
+        "kelas_siswa": "Kelas VI (Enam) / Tingkat Akhir",
+        "tahun_pelajaran": "2026/2027",
+        "alamat_siswa": "Desa Talang Pangeran, Kec. Teluk Gelam, Kab. Ogan Komering Ilir",
+        "uraian_perilaku": "Selama menempuh pendidikan di lembaga kami, yang bersangkutan berakhlak baik, santun terhadap dewan guru dan sesama teman, serta tidak pernah tercatat melakukan pelanggaran berat tata tertib madrasah/sekolah.",
+        "keperluan": "kelengkapan berkas pendaftaran ke jenjang pendidikan berikutnya"
+      }
+    },
+
+    "mutasi_siswa": {
+      "id": "mutasi_siswa",
+      "name": "Surat Keterangan Pindah / Mutasi Siswa",
+      "shortName": "Ket. Mutasi Siswa",
+      "category": "Kesiswaan",
+      "code": "MTS-SIS",
+      "icon": "arrow-right-left",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "nama_siswa", "label": "Nama Lengkap Siswa", "type": "text", "placeholder": "Contoh: Nafisa Humaira" },
+        { "id": "nis_nisn", "label": "NIS / NISN", "type": "text", "placeholder": "Contoh: 242506021 / 0134567123" },
+        { "id": "ttl_siswa", "label": "Tempat, Tanggal Lahir", "type": "text", "placeholder": "Contoh: Palembang, 27 Januari 2014" },
+        { "id": "jenis_kelamin", "label": "Jenis Kelamin", "type": "text", "placeholder": "Contoh: Perempuan" },
+        { "id": "kelas_asal", "label": "Kelas Asal", "type": "text", "placeholder": "Contoh: Kelas V (Lima)" },
+        { "id": "nama_ortu", "label": "Nama Orang Tua / Wali", "type": "text", "placeholder": "Contoh: Bapak Ridwan Effendi" },
+        { "id": "sekolah_tujuan", "label": "Sekolah / Madrasah Tujuan Pindah", "type": "text", "placeholder": "Contoh: SD/MDTA Harapan Bangsa" },
+        { "id": "alasan_pindah", "label": "Alasan Mutasi / Pindah", "type": "textarea", "rows": 2, "placeholder": "Contoh: Mengikuti domisili orang tua pindah tugas..." },
+        { "id": "catatan_administrasi", "label": "Catatan Administrasi & Rapor", "type": "textarea", "rows": 2, "placeholder": "Contoh: Telah menyelesaikan kewajiban administrasi dan dibekali surat pindah/rapor..." }
+      ],
+      "sampleData": {
+        "nama_siswa": "Nafisa Humaira",
+        "nis_nisn": "242506021 / 0134567123",
+        "ttl_siswa": "Palembang, 27 Januari 2014",
+        "jenis_kelamin": "Perempuan",
+        "kelas_asal": "Kelas V (Lima)",
+        "nama_ortu": "Bapak Ridwan Effendi",
+        "sekolah_tujuan": "MDTA / SD Negeri 2 Teluk Gelam",
+        "alasan_pindah": "Mengikuti perpindahan tempat tinggal dan tugas orang tua/wali.",
+        "catatan_administrasi": "Yang bersangkutan telah menyelesaikan urusan administrasi pendidikan di lembaga kami dan surat keterangan pindah ini diberikan untuk keperluan proses penerimaan siswa pindahan pada lembaga tujuan."
+      }
+    },
+
+    "sk_kepala": {
+      "id": "sk_kepala",
+      "name": "Surat Keputusan (SK) Pimpinan / Panitia",
+      "shortName": "SK Pimpinan / Panitia",
+      "category": "Kelembagaan & SK",
+      "code": "SK-KPL",
+      "icon": "file-check-2",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "tentang_sk", "label": "Tentang (Judul Keputusan)", "type": "text", "placeholder": "Contoh: Pembentukan Panitia Pelaksana Ujian Akhir & Imtihan TP 2026/2027" },
+        { "id": "menimbang_sk", "label": "Menimbang", "type": "textarea", "rows": 2, "placeholder": "Contoh: Bahwa demi kelancaran dan ketertiban pelaksanaan kegiatan..." },
+        { "id": "mengingat_sk", "label": "Mengingat", "type": "textarea", "rows": 2, "placeholder": "Contoh: 1. Anggaran Dasar & Anggaran Rumah Tangga Yayasan Darul Muttaqien;\n2. Program Kerja Tahunan Madrasah/Sekolah." },
+        { "id": "diktum_kesatu", "label": "Diktum KESATU (Penetapan Utama)", "type": "textarea", "rows": 2, "placeholder": "Contoh: Menetapkan susunan panitia / amanah tugas sebagaimana terlampir/tersebut..." },
+        { "id": "diktum_kedua", "label": "Diktum KEDUA (Tugas & Wewenang)", "type": "textarea", "rows": 2, "placeholder": "Contoh: Panitia/pihak yang ditetapkan melaksanakan tugas dengan penuh tanggung jawab dan melaporkannya..." },
+        { "id": "diktum_ketiga", "label": "Diktum KETIGA (Masa Berlaku)", "type": "text", "placeholder": "Contoh: Keputusan ini berlaku sejak tanggal ditetapkan dengan ketentuan apabila terdapat kekeliruan akan diperbaiki sebagaimana mestinya." }
+      ],
+      "sampleData": {
+        "tentang_sk": "Penetapan Panitia Pelaksana Ujian Akhir Semester Ganjil & Imtihan Tahun Pelajaran 2026/2027",
+        "menimbang_sk": "Bahwa dalam rangka menjaga kelancaran, ketertiban, dan objektivitas pelaksanaan evaluasi hasil belajar peserta didik, dipandang perlu menetapkan Panitia Pelaksana Ujian.",
+        "mengingat_sk": "1. Ketentuan penyelenggaraan pendidikan pada Yayasan Darul Muttaqien;\n2. Kalender Pendidikan dan Program Kerja Dewan Guru Tahun Pelajaran 2026/2027.",
+        "diktum_kesatu": "Menetapkan dewan guru dan tenaga kependidikan yang ditunjuk sebagai Panitia Pelaksana Ujian Akhir Semester Ganjil & Imtihan Tahun Pelajaran 2026/2027.",
+        "diktum_kedua": "Panitia bertugas menyusun jadwal, menyiapkan naskah soal, mengatur pengawasan ruang, serta merekapitulasi hasil evaluasi dan melaporkannya kepada Pimpinan.",
+        "diktum_ketiga": "Keputusan ini berlaku sejak tanggal ditetapkan, dan apabila di kemudian hari terdapat kekeliruan akan diadakan perbaikan sebagaimana mestinya."
+      }
+    },
+
+    "berita_acara": {
+      "id": "berita_acara",
+      "name": "Berita Acara Kegiatan / Rapat / Ujian",
+      "shortName": "Berita Acara",
+      "category": "Administrasi Umum",
+      "code": "BA-KLP",
+      "icon": "clipboard-check",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "judul_ba", "label": "Judul Berita Acara", "type": "text", "placeholder": "Contoh: BERITA ACARA RAPAT KELULUSAN / PELAKSANAAN UJIAN" },
+        { "id": "hari_tanggal_teks", "label": "Hari & Tanggal (Huruf / Teks Resmi)", "type": "text", "placeholder": "Contoh: hari Jum’at tanggal Sebelas bulan Desember tahun Dua Ribu Dua Puluh Enam" },
+        { "id": "tempat_ba", "label": "Tempat Pelaksanaan", "type": "text", "placeholder": "Contoh: Ruang Majelis Guru Yayasan Darul Muttaqien" },
+        { "id": "nama_kegiatan_ba", "label": "Nama Kegiatan / Rapat", "type": "text", "placeholder": "Contoh: Rapat Evaluasi Akhir Semester & Penetapan Nilai Rapor" },
+        { "id": "peserta_hadir", "label": "Unsur Peserta / Hadir", "type": "text", "placeholder": "Contoh: Pimpinan Madrasah, Wali Kelas, dan Dewan Guru (12 orang)" },
+        { "id": "uraian_hasil_ba", "label": "Uraian Jalannya Kegiatan & Hasil Kesepakatan", "type": "textarea", "rows": 3, "placeholder": "Tuliskan jalannya acara, jumlah peserta, serta poin-poin keputusan/hasil..." },
+        { "id": "penutup_ba", "label": "Kalimat Penutup Berita Acara", "type": "textarea", "rows": 2, "placeholder": "Contoh: Demikian Berita Acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya." }
+      ],
+      "sampleData": {
+        "judul_ba": "BERITA ACARA",
+        "hari_tanggal_teks": "hari Jum’at tanggal Sebelas bulan Desember tahun Dua Ribu Dua Puluh Enam",
+        "tempat_ba": "Ruang Majelis Guru Yayasan Darul Muttaqien Talang Pangeran",
+        "nama_kegiatan_ba": "Rapat Koordinasi Dewan Guru, Verifikasi Nilai, & Persiapan Pembagian Rapor",
+        "peserta_hadir": "Pimpinan Madrasah, Wali Kelas A & B, serta Dewan Asatidz",
+        "uraian_hasil_ba": "Kegiatan berlangsung dengan tertib dan khidmat. Seluruh peserta rapat telah menelaah rekapitulasi kehadiran, capaian pembelajaran, dan menyepakati jadwal pembagian rapor serta kegiatan akhir semester sesuai kalender pendidikan yang berlaku.",
+        "penutup_ba": "Demikian Berita Acara ini dibuat dengan sebenarnya dalam rangkap secukupnya untuk dipergunakan sebagaimana mestinya."
+      }
+    },
+
+    "surat_kuasa": {
+      "id": "surat_kuasa",
+      "name": "Surat Kuasa Pengambilan / Pengurusan Berkas",
+      "shortName": "Surat Kuasa",
+      "category": "Administrasi Umum",
+      "code": "SKU",
+      "icon": "file-signature",
+      "signatureMode": "single",
+      "fields": [
+        { "id": "nama_pemberi", "label": "Nama Pemberi Kuasa", "type": "text", "placeholder": "Contoh: Bapak Abdul Rahman" },
+        { "id": "nik_pemberi", "label": "NIK / Identitas Pemberi Kuasa", "type": "text", "placeholder": "Contoh: 1610041205800001" },
+        { "id": "alamat_pemberi", "label": "Alamat Pemberi Kuasa", "type": "text", "placeholder": "Contoh: Desa Talang Pangeran, Kec. Teluk Gelam, Kab. OKI" },
+        { "id": "nama_penerima_kuasa", "label": "Nama Penerima Kuasa", "type": "text", "placeholder": "Contoh: Ibu Halimah" },
+        { "id": "nik_penerima_kuasa", "label": "NIK / Identitas Penerima Kuasa", "type": "text", "placeholder": "Contoh: 1610045507840002" },
+        { "id": "alamat_penerima_kuasa", "label": "Alamat Penerima Kuasa", "type": "text", "placeholder": "Contoh: Desa Talang Pangeran, Kec. Teluk Gelam, Kab. OKI" },
+        { "id": "isi_kuasa", "label": "Maksud / Lingkup Kuasa yang Diberikan", "type": "textarea", "rows": 3, "placeholder": "Contoh: Mengambil dan menandatangani tanda terima dokumen rapor / ijazah / surat keterangan atas nama..." },
+        { "id": "penutup_kuasa", "label": "Kalimat Penutup Kuasa", "type": "textarea", "rows": 2, "placeholder": "Contoh: Demikian surat kuasa ini dibuat untuk dapat dipergunakan sebagaimana mestinya." }
+      ],
+      "sampleData": {
+        "nama_pemberi": "Bapak Abdul Rahman",
+        "nik_pemberi": "1610041205800001",
+        "alamat_pemberi": "Desa Talang Pangeran, Kec. Teluk Gelam, Kab. Ogan Komering Ilir",
+        "nama_penerima_kuasa": "Ibu Halimah",
+        "nik_penerima_kuasa": "1610045507840002",
+        "alamat_penerima_kuasa": "Desa Talang Pangeran, Kec. Teluk Gelam, Kab. Ogan Komering Ilir",
+        "isi_kuasa": "Memberikan kuasa penuh kepada Penerima Kuasa untuk mengurus dan mengambil dokumen pendidikan/rapor/administrasi putra-putri kami atas nama Siti Nurhaliza di lembaga pendidikan terkait serta menandatangani berkas tanda terimanya.",
+        "penutup_kuasa": "Demikian surat kuasa ini kami buat dengan penuh kesadaran tanpa ada paksaan dari pihak mana pun untuk dipergunakan sebagaimana mestinya."
+      }
+    }
+  }
+  </script>
+<!-- =====================================================================
+       FUNGSI PEMBANGUN STRUKTUR HTML ISI SURAT (18 TEMPLATE)
+       ===================================================================== -->
+  <script id="gensurat-template-renderer">
+    function buildTemplateBodyHtml(tplId, d, ctx) {
+      const e = (v) => ctx.escapeHtml(v || '-');
+      const nl = (v) => ctx.escapeHtml(v || '').replace(/\n/g, '<br>');
+
+      // Helper Kepala Surat Resmi (Nomor, Sifat, Lampiran, Perihal + Tanggal Kanan)
+      const renderHeaderSuratBiasa = (sifat = '') => `
+        <div class="flex justify-between items-start mb-4">
+          <table class="meta-table" style="width: 65%;">
+            <tr><td class="meta-label" style="width:85px;">Nomor</td><td class="meta-colon">:</td><td>${e(ctx.nomorSurat)}</td></tr>
+            ${sifat ? `<tr><td class="meta-label" style="width:85px;">Sifat</td><td class="meta-colon">:</td><td>${e(sifat)}</td></tr>` : ''}
+            <tr><td class="meta-label" style="width:85px;">Lampiran</td><td class="meta-colon">:</td><td>${e(d.lampiran || '-')}</td></tr>
+            <tr><td class="meta-label" style="width:85px;">Perihal</td><td class="meta-colon">:</td><td class="font-bold">${e(d.perihal)}</td></tr>
+          </table>
+          <div class="text-right shrink-0">${e(ctx.kotaTerbit)}, ${e(ctx.tanggalIndo)}</div>
+        </div>
+      `;
+
+      // Helper Judul Tengah (Surat Keterangan / Tugas / Berita Acara / Kuasa)
+      const renderJudulTengah = (judul, tampilkanNomor = true) => `
+        <div class="text-center my-4">
+          <div class="font-bold text-[13pt] underline tracking-wide uppercase">${e(judul)}</div>
+          ${tampilkanNomor ? `<div class="text-[11pt] mt-0.5">Nomor: ${e(ctx.nomorSurat)}</div>` : ''}
+        </div>
+      `;
+
+      switch (tplId) {
+        case 'tunggakan': {
+          const jmlMinggu = Math.max(0, parseInt(d.jumlah_minggu, 10) || 0);
+          const nominalMingguan = jmlMinggu * 10000;
+          let rowsHtml = '';
+          let noUrut = 1;
+          let totalSemua = nominalMingguan;
+
+          rowsHtml += `
+            <tr>
+              <td class="text-center">${noUrut++}</td>
+              <td>Iuran Mingguan Santri (@ Rp10.000)</td>
+              <td>${e(d.keterangan_mingguan || `${jmlMinggu} Minggu × Rp10.000`)}</td>
+              <td class="text-right font-semibold">${ctx.formatRupiah(nominalMingguan)}</td>
+            </tr>
+          `;
+
+          const barisLain = (d.keuangan_lainnya || '').split('\n').filter(line => line.trim() !== '');
+          barisLain.forEach(line => {
+            const parts = line.split('|').map(s => s.trim());
+            const itemNama = parts[0] || 'Biaya Administrasi';
+            const itemNominal = parseInt((parts[1] || '0').replace(/\D/g, ''), 10) || 0;
+            const itemKet = parts[2] || '-';
+            totalSemua += itemNominal;
+
+            rowsHtml += `
+              <tr>
+                <td class="text-center">${noUrut++}</td>
+                <td>${e(itemNama)}</td>
+                <td>${e(itemKet)}</td>
+                <td class="text-right font-semibold">${ctx.formatRupiah(itemNominal)}</td>
+              </tr>
+            `;
+          });
+
+          return `
+            ${renderHeaderSuratBiasa()}
+            <div class="mb-4">
+              <div>Kepada Yth.</div>
+              <div class="font-bold">${e(d.nama_wali_santri)}</div>
+              <div>Di Tempat</div>
+            </div>
+            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+            <p class="doc-justify mb-3">
+              Dengan hormat, teriring doa semoga Bapak/Ibu senantiasa dalam lindungan Allah SWT dan diberikan kelancaran rezeki. Bersama surat ini kami sampaikan rekapitulasi administrasi keuangan santri pada periode <strong>${e(d.periode_rekap)}</strong> atas nama:
+            </p>
+            <table class="meta-table mb-3 ml-4">
+              <tr><td class="meta-label">Nama Santri</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_santri)}</td></tr>
+              <tr><td class="meta-label">Kelas / Marhalah</td><td class="meta-colon">:</td><td>${e(d.kelas_santri)}</td></tr>
+            </table>
+            <table class="finance-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>Jenis Kewajiban / Iuran</th>
+                  <th>Keterangan Rincian</th>
+                  <th style="width:120px;">Jumlah</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr class="bg-slate-100 font-bold">
+                  <td colspan="3" class="text-right">TOTAL KEWAJIBAN ADMINISTRASI</td>
+                  <td class="text-right">${ctx.formatRupiah(totalSemua)}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="doc-justify mb-2">
+              Sehubungan dengan hal tersebut, kami mohon kiranya Bapak/Ibu dapat menyelesaikan administrasi dimaksud selambat-lambatnya pada hari <strong>${e(d.batas_pembayaran)}</strong>.
+            </p>
+            <p class="doc-justify mb-3 text-[10.5pt]">${nl(d.catatan_pembayaran)}</p>
+            <p class="doc-justify">Demikian pemberitahuan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          `;
+        }
+
+        case 'izin_siswa':
+          return `
+            ${renderHeaderSuratBiasa()}
+            <div class="mb-4">
+              <div>Kepada Yth.</div>
+              <div class="font-bold">${e(d.nama_penerima)}</div>
+              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
+            </div>
+            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+            <p class="doc-justify mb-3">
+              Dengan hormat, bersama surat ini Kepala Sekolah/Madrasah menerangkan dan mengajukan permohonan izin dispensasi kehadiran kegiatan belajar mengajar bagi peserta didik di bawah ini:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
+              <tr><td class="meta-label">Kelas</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
+              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.hari_tanggal_izin)}</td></tr>
+              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu_izin)}</td></tr>
+              <tr><td class="meta-label">Keperluan</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.keperluan_izin)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.penutup_izin)}</p>
+            <p class="doc-justify">Demikian surat izin ini dibuat untuk dapat dipergunakan sebagaimana mestinya. Atas perhatian dan kerja samanya diucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          `;
+
+        case 'aktif_belajar':
+          return `
+            ${renderJudulTengah('SURAT KETERANGAN AKTIF BELAJAR')}
+            <p class="doc-justify mb-3">
+              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, dengan ini menerangkan dengan sesungguhnya bahwa:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
+              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
+              <tr><td class="meta-label">Jenis Kelamin</td><td class="meta-colon">:</td><td>${e(d.jenis_kelamin)}</td></tr>
+              <tr><td class="meta-label">Kelas / Tingkat</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
+              <tr><td class="meta-label">Tahun Pelajaran</td><td class="meta-colon">:</td><td>${e(d.tahun_pelajaran)}</td></tr>
+              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
+              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_siswa)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">
+              Adalah benar peserta didik yang terdaftar dan <strong>aktif mengikuti kegiatan belajar mengajar</strong> pada <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong> Tahun Pelajaran ${e(d.tahun_pelajaran)}.
+            </p>
+            <p class="doc-justify mb-3">
+              Surat keterangan ini diberikan kepada yang bersangkutan untuk keperluan <strong>${e(d.keperluan)}</strong>.
+            </p>
+            <p class="doc-justify">Demikian surat keterangan ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.</p>
+          `;
+
+        case 'panggilan_ortu':
+          return `
+            ${renderHeaderSuratBiasa(d.sifat_surat)}
+            <div class="mb-4">
+              <div>Kepada Yth.</div>
+              <div class="font-bold">${e(d.nama_ortu)}</div>
+              <div>Di ${e(d.alamat_ortu || 'Tempat')}</div>
+            </div>
+            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+            <p class="doc-justify mb-3">
+              Dengan hormat, dalam rangka menjalin komunikasi dan sinergi pembinaan pendidikan antara pihak sekolah/madrasah dengan orang tua/wali peserta didik, kami mengharap kehadiran Bapak/Ibu selaku orang tua/wali dari:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Siswa</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">Kelas</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
+            </table>
+            <p class="mb-2">Pertemuan tersebut insya Allah akan dilaksanakan pada:</p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td class="font-bold">${e(d.hari_tanggal)}</td></tr>
+              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu)}</td></tr>
+              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_pertemuan)}</td></tr>
+              <tr><td class="meta-label">Menghadap Kepada</td><td class="meta-colon">:</td><td>${e(d.menghadap_kepada)}</td></tr>
+              <tr><td class="meta-label">Keperluan</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.keperluan_panggilan)}</td></tr>
+            </table>
+            <p class="doc-justify">Mengingat pentingnya hal tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat pada waktunya. Atas perhatian dan kerja samanya kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          `;
+
+        case 'tugas_guru':
+          return `
+            ${renderJudulTengah('SURAT TUGAS')}
+            <table class="meta-table mb-3">
+              <tr><td class="meta-label" style="width:90px;">Dasar</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.dasar_tugas)}</td></tr>
+            </table>
+            <div class="text-center font-bold my-3 tracking-widest">MEMERINTAHKAN :</div>
+            <table class="meta-table mb-3 ml-4">
+              <tr><td class="meta-label">Kepada</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_guru)}</td></tr>
+              <tr><td class="meta-label">NIP / NUPTK</td><td class="meta-colon">:</td><td>${e(d.nip_nuptk || '-')}</td></tr>
+              <tr><td class="meta-label">Jabatan / Mapel</td><td class="meta-colon">:</td><td>${e(d.pangkat_gol)}</td></tr>
+            </table>
+            <table class="meta-table mb-3">
+              <tr><td class="meta-label" style="width:90px;">Untuk</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.uraian_tugas)}</td></tr>
+            </table>
+            <table class="meta-table mb-3 ml-4">
+              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.hari_tanggal_tugas)}</td></tr>
+              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu_tugas)}</td></tr>
+              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_tugas)}</td></tr>
+            </table>
+            <p class="doc-justify">${nl(d.catatan_laporan)}</p>
+          `;
+
+        case 'undangan_walimurid':
+        case 'undangan':
+          return `
+            ${renderHeaderSuratBiasa()}
+            <div class="mb-4">
+              <div>Kepada Yth.</div>
+              <div class="font-bold">${e(d.nama_penerima)}</div>
+              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
+            </div>
+            <p class="doc-justify mb-3">${nl(d.paragraf_pembuka)}</p>
+            <p class="doc-justify mb-2">Sehubungan dengan agenda kegiatan lembaga, bersama ini kami mengundang Bapak/Ibu untuk hadir pada:</p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td class="font-bold">${e(d.hari_tanggal)}</td></tr>
+              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu)}</td></tr>
+              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_kegiatan)}</td></tr>
+              <tr><td class="meta-label">Acara / Agenda</td><td class="meta-colon">:</td><td class="doc-justify font-semibold">${e(d.acara_agenda || d.agenda)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.catatan_walimurid || d.catatan_tambahan)}</p>
+            <p class="doc-justify">Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadirannya kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          `;
+
+        case 'keterangan_kelulusan':
+          return `
+            ${renderJudulTengah('SURAT KETERANGAN KELULUSAN')}
+            <p class="doc-justify mb-3">${nl(d.dasar_kelulusan)}</p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
+              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
+              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
+              <tr><td class="meta-label">Nomor Peserta Ujian</td><td class="meta-colon">:</td><td>${e(d.nomor_peserta)}</td></tr>
+              <tr><td class="meta-label">Kelas / Program</td><td class="meta-colon">:</td><td>${e(d.jurusan_kelas)}</td></tr>
+            </table>
+            <div class="my-4 py-2.5 px-4 border-2 border-black text-center bg-slate-50">
+              <div class="text-[10pt] uppercase tracking-wider">Dinyatakan :</div>
+              <div class="font-bold text-[15pt] tracking-widest my-0.5">${e(d.status_kelulusan || 'L U L U S')}</div>
+              <div class="text-[10.5pt]">Nilai Rata-rata: <strong>${e(d.nilai_rata)}</strong></div>
+            </div>
+            <p class="doc-justify">${nl(d.catatan_skl)}</p>
+          `;
+
+        case 'rekomendasi_siswa':
+          return `
+            ${renderJudulTengah('SURAT REKOMENDASI')}
+            <p class="doc-justify mb-3">
+              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, dengan ini memberikan rekomendasi kepada peserta didik:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
+              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
+              <tr><td class="meta-label">Kelas</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
+              <tr><td class="meta-label">Program / Tujuan</td><td class="meta-colon">:</td><td class="font-semibold">${e(d.tujuan_rekomendasi)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.alasan_rekomendasi)}</p>
+            <p class="doc-justify">${nl(d.penutup_rekomendasi)}</p>
+          `;
+
+        case 'pemberitahuan_kegiatan':
+          return `
+            ${renderHeaderSuratBiasa()}
+            <div class="mb-4">
+              <div>Kepada Yth.</div>
+              <div class="font-bold">${e(d.nama_penerima)}</div>
+              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
+            </div>
+            <p class="doc-justify mb-3">${nl(d.latar_kegiatan)}</p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Kegiatan</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_kegiatan)}</td></tr>
+              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.waktu_pelaksanaan)}</td></tr>
+              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_kegiatan)}</td></tr>
+            </table>
+            <div class="mb-3">
+              <div class="font-bold mb-1">Rincian Informasi &amp; Ketentuan:</div>
+              <div class="doc-justify pl-2">${nl(d.ketentuan_kegiatan)}</div>
+            </div>
+            <p class="doc-justify">Demikian surat pemberitahuan ini disampaikan. Atas perhatian dan kerja sama Bapak/Ibu kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          `;
+
+        case 'tugas':
+          return `
+            ${renderJudulTengah('SURAT TUGAS')}
+            <table class="meta-table mb-3">
+              <tr><td class="meta-label" style="width:90px;">Dasar</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.dasar_tugas)}</td></tr>
+            </table>
+            <div class="text-center font-bold my-3 tracking-widest">MENUGASKAN :</div>
+            <table class="meta-table mb-3 ml-4">
+              <tr><td class="meta-label">Nama</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_pegawai)}</td></tr>
+              <tr><td class="meta-label">Jabatan</td><td class="meta-colon">:</td><td>${e(d.jabatan_pegawai)}</td></tr>
+              <tr><td class="meta-label">Maksud Tugas</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.maksud_tugas)}</td></tr>
+              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.waktu_tugas)}</td></tr>
+              <tr><td class="meta-label">Tempat / Tujuan</td><td class="meta-colon">:</td><td>${e(d.lokasi_tugas)}</td></tr>
+            </table>
+            <p class="doc-justify">${nl(d.ketentuan_pelaporan)}</p>
+          `;
+
+        case 'keterangan':
+          return `
+            ${renderJudulTengah('SURAT KETERANGAN')}
+            <p class="doc-justify mb-3">
+              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, menerangkan bahwa:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_subjek)}</td></tr>
+              <tr><td class="meta-label">Kelas / Marhalah</td><td class="meta-colon">:</td><td>${e(d.kelas_subjek)}</td></tr>
+              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_subjek)}</td></tr>
+              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
+              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_subjek)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.isi_keterangan)}</p>
+            <p class="doc-justify">Surat keterangan ini dibuat untuk keperluan <strong>${e(d.tujuan_keterangan)}</strong>. Demikian agar dapat dipergunakan sebagaimana mestinya.</p>
+          `;
+
+        case 'berkelakuan_baik':
+          return `
+            ${renderJudulTengah('SURAT KETERANGAN BERKELAKUAN BAIK')}
+            <p class="doc-justify mb-3">
+              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, dengan ini menerangkan bahwa:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
+              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
+              <tr><td class="meta-label">Kelas / Marhalah</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
+              <tr><td class="meta-label">Tahun Pelajaran</td><td class="meta-colon">:</td><td>${e(d.tahun_pelajaran)}</td></tr>
+              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_siswa)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.uraian_perilaku)}</p>
+            <p class="doc-justify mb-3">
+              Surat keterangan ini diberikan kepada yang bersangkutan untuk keperluan <strong>${e(d.keperluan)}</strong>.
+            </p>
+            <p class="doc-justify">Demikian surat keterangan berkelakuan baik ini dibuat dengan sesungguhnya agar dapat dipergunakan sebagaimana mestinya.</p>
+          `;
+
+        case 'mutasi_siswa':
+          return `
+            ${renderJudulTengah('SURAT KETERANGAN PINDAH / MUTASI SISWA')}
+            <p class="doc-justify mb-3">
+              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, menerangkan bahwa peserta didik di bawah ini:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
+              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
+              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
+              <tr><td class="meta-label">Jenis Kelamin</td><td class="meta-colon">:</td><td>${e(d.jenis_kelamin)}</td></tr>
+              <tr><td class="meta-label">Kelas Asal</td><td class="meta-colon">:</td><td>${e(d.kelas_asal)}</td></tr>
+              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
+              <tr><td class="meta-label">Lembaga Tujuan</td><td class="meta-colon">:</td><td class="font-semibold">${e(d.sekolah_tujuan)}</td></tr>
+              <tr><td class="meta-label">Alasan Pindah</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.alasan_pindah)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.catatan_administrasi)}</p>
+            <p class="doc-justify">Demikian surat keterangan pindah/mutasi ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.</p>
+          `;
+
+        case 'sk_kepala':
+          return `
+            <div class="text-center my-3">
+              <div class="font-bold text-[12.5pt] uppercase tracking-wide">SURAT KEPUTUSAN</div>
+              <div class="font-bold text-[11pt] uppercase">KEPALA ${e(ctx.subLembaga || ctx.namaLembaga)}</div>
+              <div class="text-[11pt] mt-0.5">Nomor: ${e(ctx.nomorSurat)}</div>
+              <div class="font-bold text-[11pt] uppercase mt-2">TENTANG</div>
+              <div class="font-bold text-[11pt] uppercase">${e(d.tentang_sk)}</div>
+            </div>
+            <p class="doc-justify mb-2">Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong> setelah:</p>
+            <table class="meta-table mb-3">
+              <tr><td class="meta-label" style="width:105px;">Menimbang</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.menimbang_sk)}</td></tr>
+              <tr><td class="meta-label" style="width:105px;">Mengingat</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.mengingat_sk)}</td></tr>
+            </table>
+            <div class="text-center font-bold my-2.5 tracking-widest">MEMUTUSKAN :</div>
+            <table class="meta-table mb-3">
+              <tr><td class="meta-label" style="width:105px;">Menetapkan</td><td class="meta-colon">:</td><td></td></tr>
+              <tr><td class="meta-label" style="width:105px;">KESATU</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.diktum_kesatu)}</td></tr>
+              <tr><td class="meta-label" style="width:105px;">KEDUA</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.diktum_kedua)}</td></tr>
+              <tr><td class="meta-label" style="width:105px;">KETIGA</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.diktum_ketiga)}</td></tr>
+            </table>
+          `;
+
+        case 'berita_acara':
+          return `
+            ${renderJudulTengah(d.judul_ba || 'BERITA ACARA')}
+            <p class="doc-justify mb-3">
+              Pada hari ini, <strong>${e(d.hari_tanggal_teks)}</strong>, bertempat di <strong>${e(d.tempat_ba)}</strong>, telah dilaksanakan kegiatan sebagai berikut:
+            </p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Kegiatan</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_kegiatan_ba)}</td></tr>
+              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_ba)}</td></tr>
+              <tr><td class="meta-label">Unsur Peserta</td><td class="meta-colon">:</td><td>${e(d.peserta_hadir)}</td></tr>
+            </table>
+            <p class="doc-justify mb-3">${nl(d.uraian_hasil_ba)}</p>
+            <p class="doc-justify">${nl(d.penutup_ba)}</p>
+          `;
+
+        case 'surat_kuasa':
+          return `
+            ${renderJudulTengah('SURAT KUASA', false)}
+            <p class="doc-justify mb-2">Yang bertanda tangan di bawah ini:</p>
+            <table class="meta-table mb-2.5 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_pemberi)}</td></tr>
+              <tr><td class="meta-label">NIK / Identitas</td><td class="meta-colon">:</td><td>${e(d.nik_pemberi)}</td></tr>
+              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_pemberi)}</td></tr>
+            </table>
+            <p class="doc-justify mb-2">Selanjutnya disebut sebagai <strong>PIHAK KESATU (Pemberi Kuasa)</strong>, dengan ini memberikan kuasa kepada:</p>
+            <table class="meta-table mb-3 ml-5">
+              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_penerima_kuasa)}</td></tr>
+              <tr><td class="meta-label">NIK / Identitas</td><td class="meta-colon">:</td><td>${e(d.nik_penerima_kuasa)}</td></tr>
+              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_penerima_kuasa)}</td></tr>
+            </table>
+            <p class="doc-justify mb-2">Selanjutnya disebut sebagai <strong>PIHAK KEDUA (Penerima Kuasa)</strong>, khusus untuk:</p>
+            <p class="doc-justify mb-3 pl-4">${nl(d.isi_kuasa)}</p>
+            <p class="doc-justify">${nl(d.penutup_kuasa)}</p>
+          `;
+
+        case 'permohonan':
+        default:
+          return `
+            ${renderHeaderSuratBiasa()}
+            <div class="mb-4">
+              <div>Kepada Yth.</div>
+              <div class="font-bold">${e(d.nama_penerima)}</div>
+              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
+            </div>
+            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+            <p class="doc-justify mb-3">${nl(d.latar_belakang)}</p>
+            <p class="doc-justify mb-3">${nl(d.rincian_permohonan)}</p>
+            <p class="doc-justify mb-3">${nl(d.penutup_harapan)}</p>
+            <p class="doc-justify">Demikian permohonan ini kami sampaikan. Atas perhatian dan bantuannya kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          `;
+      }
+    }
+  </script>
+</body>
+</html>
