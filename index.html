@@ -57,8 +57,8 @@
       background: #94a3b8;
     }
 
-    /* Ukuran Kertas A4 Nyata di Layar */
-    .a4-paper {
+    /* Ukuran Kertas Standar A4 & F4/Folio Nyata di Layar */
+    .paper-sheet {
       width: 210mm;
       min-height: 297mm;
       padding: 16mm 20mm 18mm 22mm;
@@ -69,7 +69,17 @@
       line-height: 1.42;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
       transform-origin: top center;
-      transition: transform 0.2s ease;
+      transition: width 0.2s ease, min-height 0.2s ease, transform 0.2s ease;
+    }
+
+    .paper-sheet.size-a4 {
+      width: 210mm;
+      min-height: 297mm;
+    }
+
+    .paper-sheet.size-f4 {
+      width: 215mm;
+      min-height: 330mm;
     }
 
     /* Garis Ganda Kop Surat Resmi */
@@ -91,7 +101,7 @@
       padding: 1.5px 0;
     }
     .meta-label {
-      width: 145px;
+      width: 155px;
       white-space: nowrap;
     }
     .meta-colon {
@@ -207,16 +217,13 @@
       overflow-wrap: anywhere;
     }
 
-    /* CSS KHUSUS CETAK / SIMPAN PDF A4 */
+    /* CSS KHUSUS CETAK / SIMPAN PDF A4 & F4 */
     @media print {
       @page {
-        size: A4 portrait;
         margin: 0;
       }
 
       html, body {
-        width: 210mm;
-        height: 297mm;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
@@ -248,13 +255,10 @@
         transform: none !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 210mm !important;
         height: auto !important;
       }
 
-      .a4-paper {
-        width: 210mm !important;
-        min-height: 297mm !important;
+      .paper-sheet {
         margin: 0 !important;
         padding: 16mm 20mm 18mm 22mm !important;
         box-shadow: none !important;
@@ -262,11 +266,27 @@
         transform: none !important;
       }
 
+      .paper-sheet.size-a4 {
+        width: 210mm !important;
+        min-height: 297mm !important;
+      }
+
+      .paper-sheet.size-f4 {
+        width: 215mm !important;
+        min-height: 330mm !important;
+      }
+
       .finance-table th {
         background-color: #f1f5f9 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+    }
+  </style>
+  <style id="dynamic-print-page-style">
+    @page {
+      size: A4 portrait;
+      margin: 0;
     }
   </style>
 </head>
@@ -289,7 +309,7 @@
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-lg tracking-tight leading-none">GENSURAT</h1>
             <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40">
-              v2.2 Cloud DB
+              v2.3 Modular
             </span>
           </div>
           <p class="text-xs text-emerald-200/80 mt-0.5 hidden sm:block">Yayasan Darul Muttaqien &bull; Generator Surat &amp; Administrasi Sekolah/Madrasah</p>
@@ -302,7 +322,7 @@
           Formulir
         </button>
         <button type="button" id="tab-btn-preview" onclick="switchMobileTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-200 hover:text-white">
-          Pratinjau A4
+          Pratinjau
         </button>
       </div>
 
@@ -335,17 +355,17 @@
             Pilih Jenis Template Surat
           </label>
           <span id="template-category-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-920">
-            Keuangan Santri
+            Memuat...
           </span>
         </div>
 
         <div class="mb-2.5 relative">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="template-search-input" oninput="renderTemplateSelector()" placeholder="Cari jenis surat (misal: izin, kelulusan, panggilan, guru)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-850/30 focus:border-emerald-850" />
+          <input type="text" id="template-search-input" oninput="renderTemplateSelector()" placeholder="Cari jenis surat (misal: izin, kelulusan, mutasi, sk, guru)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-850/30 focus:border-emerald-850" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[250px] overflow-y-auto pr-1" id="template-selector-grid">
-          <!-- Diisi via JavaScript -->
+          <div class="col-span-2 text-center py-4 text-xs text-slate-400">Memuat daftar template dari templates.html...</div>
         </div>
       </div>
 
@@ -356,7 +376,7 @@
             <span class="w-5 h-5 rounded-full bg-emerald-850 text-white inline-flex items-center justify-center text-[11px] font-bold">2</span>
             <div>
               <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-920">Kop Lembaga &amp; Pejabat Penandatangan</h2>
-              <p id="kop-summary-text" class="text-xs text-slate-500 truncate max-w-[260px] sm:max-w-[340px]">MDTA DARUL MUTTAQIEN — TALANG PANGERAN</p>
+              <p id="kop-summary-text" class="text-xs text-slate-500 truncate max-w-[260px] sm:max-w-[340px]">MDTA DARUL MUTTAQIEN — Yuharman, S. Pd</p>
             </div>
           </div>
           <i id="kop-accordion-icon" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200"></i>
@@ -492,7 +512,7 @@
         </div>
 
         <div id="dynamic-fields-container" class="space-y-3.5">
-          <!-- Dirender dinamis oleh JavaScript -->
+          <!-- Dirender dinamis oleh JavaScript setelah templates.html termuat -->
         </div>
       </div>
 
@@ -582,42 +602,53 @@
 
       <!-- Footer Info -->
       <div class="text-center text-xs text-slate-400 pb-6">
-        GENSURAT &bull; Yayasan Darul Muttaqien &bull; Standar Kertas A4 (210 &times; 297 mm)
+        GENSURAT &bull; Yayasan Darul Muttaqien &bull; Dukungan Kertas A4 &amp; F4/Folio
       </div>
     </section>
 
-    <!-- PANEL KANAN: PRATINJAU KERTAS A4 REAL-TIME -->
+    <!-- PANEL KANAN: PRATINJAU KERTAS A4 / F4 REAL-TIME -->
     <section id="preview-panel" class="hidden lg:flex flex-col w-full lg:w-[54%] xl:w-[56%] h-full bg-slate-200/80 relative">
       
       <!-- Toolbar Kontrol Pratinjau -->
-      <div id="preview-toolbar" class="bg-white/90 backdrop-blur-xs border-b border-slate-300 px-4 py-2.5 flex items-center justify-between gap-2 z-20">
+      <div id="preview-toolbar" class="bg-white/90 backdrop-blur-xs border-b border-slate-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 z-20">
         <div class="flex items-center gap-2 text-xs text-slate-600">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-          <span class="font-medium">Pratinjau Langsung A4</span>
-          <span class="hidden sm:inline text-slate-400">(210mm &times; 297mm)</span>
+          <span class="font-medium">Pratinjau Langsung</span>
+          <span id="paper-dimension-label" class="text-slate-400 font-mono">(A4 • 210mm &times; 297mm)</span>
         </div>
 
-        <!-- Zoom Controls -->
-        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-          <button type="button" onclick="adjustZoom(-0.1)" class="p-1.5 rounded-lg hover:bg-white text-slate-700 transition cursor-pointer" title="Perkecil">
-            <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
-          </button>
-          <span id="zoom-level-label" class="text-xs font-semibold text-slate-700 w-12 text-center select-none">85%</span>
-          <button type="button" onclick="adjustZoom(0.1)" class="p-1.5 rounded-lg hover:bg-white text-slate-700 transition cursor-pointer" title="Perbesar">
-            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-          </button>
-          <button type="button" onclick="fitZoomToContainer()" class="px-2 py-1 rounded-lg hover:bg-white text-[11px] font-medium text-slate-600 border-l border-slate-200 ml-0.5 cursor-pointer" title="Sesuaikan Lebar Layar">
-            Pas
-          </button>
+        <div class="flex items-center gap-2">
+          <!-- Pilihan Ukuran Kertas: A4 & F4 -->
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+            <label for="doc-paper-size" class="text-[11px] font-semibold text-slate-600 pl-1.5 pr-0.5 select-none">Ukuran:</label>
+            <select id="doc-paper-size" onchange="setPaperSize(this.value)" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-emerald-920 focus:outline-none focus:border-emerald-850 cursor-pointer">
+              <option value="A4" selected>A4 (210×297 mm)</option>
+              <option value="F4">F4 / Folio (215×330 mm)</option>
+            </select>
+          </div>
+
+          <!-- Zoom Controls -->
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button type="button" onclick="adjustZoom(-0.1)" class="p-1.5 rounded-lg hover:bg-white text-slate-700 transition cursor-pointer" title="Perkecil">
+              <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+            </button>
+            <span id="zoom-level-label" class="text-xs font-semibold text-slate-700 w-12 text-center select-none">85%</span>
+            <button type="button" onclick="adjustZoom(0.1)" class="p-1.5 rounded-lg hover:bg-white text-slate-700 transition cursor-pointer" title="Perbesar">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" onclick="fitZoomToContainer()" class="px-2 py-1 rounded-lg hover:bg-white text-[11px] font-medium text-slate-600 border-l border-slate-200 ml-0.5 cursor-pointer" title="Sesuaikan Lebar Layar">
+              Pas
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Area Scroll Kertas A4 -->
+      <!-- Area Scroll Kertas -->
       <div id="preview-scroll-area" class="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start">
         <div id="paper-zoom-wrapper" class="transition-all duration-200">
           
-          <!-- LEMBAR KERTAS A4 NYATA -->
-          <article id="a4-document" class="a4-paper">
+          <!-- LEMBAR KERTAS A4 / F4 NYATA -->
+          <article id="a4-document" class="paper-sheet size-a4">
             
             <!-- KOP SURAT RESMI MDTA DARUL MUTTAQIEN -->
             <header class="flex items-center gap-3">
@@ -639,7 +670,7 @@
                   DESA TALANG PANGERAN KECAMATAN TELUK GELAM KABUPATEN OKI
                 </div>
                 <div id="prev-alamat-lembaga" class="text-[9pt] mt-0.5 text-black">
-                  Jl. Mesjid no. 110 Dusun II Desa Talang Pangeran  0853 822 79767, 0852 7978 5235
+                  Jl. Mesjid no. 110 Dusun II Desa Talang Pangeran  0853 822 79767, darulmuttaqien.my.id
                 </div>
               </div>
             </header>
@@ -649,7 +680,7 @@
 
             <!-- KONTEN SURAT DINAMIS -->
             <div id="prev-body-container" class="text-[11.5pt] text-black">
-              <!-- Diisi oleh JavaScript -->
+              <!-- Diisi oleh JavaScript & fungsi template dari templates.html -->
             </div>
 
             <!-- BLOK TANDA TANGAN DINAMIS -->
@@ -671,443 +702,24 @@
       <span id="toast-message">Contoh data berhasil dimuat</span>
     </div>
   </div>
-<script>
+
+  <script>
     // =========================================================================
-    // 1. DEFINISI TEMPLATE SURAT RESMI SEKOLAH & MADRASAH (13 TEMPLATE)
+    // 1. KONFIGURASI INTI & KONEKTOR FILE TURUNAN (templates.html)
     // =========================================================================
-    const TEMPLATES = {
-      tunggakan: {
-        id: 'tunggakan',
-        name: 'Pemberitahuan Tunggakan Santri',
-        shortName: 'Tunggakan Santri',
-        category: 'Keuangan Santri',
-        code: 'KEU-SNT',
-        icon: 'wallet',
-        signatureMode: 'walikelas_mudir',
-        fields: [
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: 1 (satu) lembar rekapitulasi' },
-          { id: 'perihal', label: 'Perihal Surat', type: 'text', placeholder: 'Contoh: Pemberitahuan & Rekapitulasi Tunggakan Keuangan Santri' },
-          { id: 'nama_santri', label: 'Nama Lengkap Santri', type: 'text', placeholder: 'Contoh: Ahmad Zaky Al-Fatih' },
-          { id: 'kelas_santri', label: 'Kelas / Marhalah', type: 'text', placeholder: 'Contoh: Kelas IV (Empat) MDTA' },
-          { id: 'nama_wali_santri', label: 'Nama Orang Tua / Wali Santri', type: 'text', placeholder: 'Contoh: Bapak Hendra Gunawan' },
-          { id: 'periode_rekap', label: 'Periode Rekapitulasi', type: 'text', placeholder: 'Contoh: Bulan Oktober – Desember 2026' },
-          { id: 'jumlah_minggu', label: 'Jumlah Minggu Tunggakan Iuran Mingguan (@ Rp10.000)', type: 'number', placeholder: 'Contoh: 6' },
-          { id: 'keterangan_mingguan', label: 'Keterangan Pekan Tunggakan', type: 'text', placeholder: 'Contoh: Pekan ke-1 Nov s.d. Pekan ke-2 Des 2026 (6 Minggu × Rp10.000)' },
-          { id: 'keuangan_lainnya', label: 'Rincian Keuangan Lainnya (Format per baris: Nama Biaya | Nominal | Keterangan)', type: 'textarea', rows: 3, placeholder: 'Contoh:\nInfaq Buku Kitab & LKS | 45000 | Semester Ganjil 2026/2027\nUang Ujian / Imtihan | 25000 | Evaluasi Akhir Semester' },
-          { id: 'batas_pembayaran', label: 'Batas Waktu Pelunasan', type: 'text', placeholder: 'Contoh: Sabtu, 19 Desember 2026' },
-          { id: 'catatan_pembayaran', label: 'Catatan & Info Penyetoran (Bendahara / Wali Kelas)', type: 'textarea', rows: 2, placeholder: 'Catatan cara pembayaran melalui Wali Kelas atau Bendahara Madrasah...' }
-        ],
-        sampleData: {
-          lampiran: '-',
-          perihal: 'Pemberitahuan & Rekapitulasi Tunggakan Keuangan Santri',
-          nama_santri: 'Ahmad Zaky Al-Fatih',
-          kelas_santri: 'Kelas IV (Empat) MDTA',
-          nama_wali_santri: 'Bapak/Ibu Orang Tua / Wali Santri Ahmad Zaky Al-Fatih',
-          periode_rekap: 'Bulan November s.d. Desember 2026',
-          jumlah_minggu: '6',
-          keterangan_mingguan: '6 Minggu × Rp10.000 (Pekan ke-1 Nov – Pekan ke-2 Des 2026)',
-          keuangan_lainnya: 'Kitab / Buku Pelajaran Diniyah | 45000 | Semester Ganjil 2026/2027\nAdministrasi Ujian / Imtihan | 25000 | Ujian Akhir Semester Ganjil',
-          batas_pembayaran: 'Sabtu, 19 Desember 2026',
-          catatan_pembayaran: 'Pembayaran dapat disetorkan langsung melalui Wali Kelas atau Bendahara Madrasah (Dziada) pada jam belajar madrasah. Apabila Bapak/Ibu telah melakukan pembayaran sebelum surat ini diterima, mohon konfirmasi dengan menunjukkan bukti kuitansi.'
-        }
-      },
+    const TEMPLATES_FILE_URL = './templates.html';
 
-      izin_siswa: {
-        id: 'izin_siswa',
-        name: 'Surat Izin Siswa / Dispensasi Kegiatan',
-        shortName: 'Surat Izin Siswa',
-        category: 'Kesiswaan',
-        code: 'IZN-SIS',
-        icon: 'user-check',
-        signatureMode: 'single',
-        fields: [
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: -' },
-          { id: 'perihal', label: 'Perihal Surat', type: 'text', placeholder: 'Contoh: Permohonan Izin Dispensasi Mengikuti Lomba' },
-          { id: 'nama_penerima', label: 'Kepada Yth. (Wali Kelas / Guru Mapel / Panitia)', type: 'text', placeholder: 'Contoh: Bapak/Ibu Guru Pengajar & Wali Kelas' },
-          { id: 'tempat_penerima', label: 'Tempat / Kedudukan', type: 'text', placeholder: 'Contoh: Tempat' },
-          { id: 'nama_siswa', label: 'Nama Lengkap Siswa', type: 'text', placeholder: 'Contoh: Muhammad Rizky Pratama' },
-          { id: 'nis_nisn', label: 'NIS / NISN', type: 'text', placeholder: 'Contoh: 20260412 / 0114829102' },
-          { id: 'kelas_siswa', label: 'Kelas', type: 'text', placeholder: 'Contoh: VIII A / Kelas XI IPA 1' },
-          { id: 'keperluan_izin', label: 'Keperluan / Alasan Izin', type: 'textarea', rows: 2, placeholder: 'Contoh: Mewakili sekolah mengikuti Olimpiade Sains Tingkat Kabupaten...' },
-          { id: 'hari_tanggal_izin', label: 'Hari / Tanggal Izin', type: 'text', placeholder: 'Contoh: Selasa – Rabu, 8 – 9 Desember 2026' },
-          { id: 'waktu_izin', label: 'Waktu / Jam Pelajaran', type: 'text', placeholder: 'Contoh: Pukul 07.30 WIB s.d. Selesai' },
-          { id: 'penutup_izin', label: 'Keterangan Tambahan', type: 'textarea', rows: 2, placeholder: 'Contoh: Mohon agar siswa bersangkutan diberikan dispensasi kehadiran dan susulan tugas/ulangan.' }
-        ],
-        sampleData: {
-          lampiran: '-',
-          perihal: 'Surat Izin / Dispensasi Kehadiran Siswa',
-          nama_penerima: 'Bapak/Ibu Dewan Guru Pengajar & Wali Kelas VIII A',
-          tempat_penerima: 'Tempat',
-          nama_siswa: 'Muhammad Rizky Pratama',
-          nis_nisn: '242507018 / 0125489210',
-          kelas_siswa: 'VIII A (Delapan A)',
-          keperluan_izin: 'Mengikuti seleksi dan perlombaan Musabaqah Tilawatil Qur’an (MTQ) dan Cerdas Cermat Tingkat Kabupaten Ogan Ilir sebagai utusan resmi sekolah/madrasah.',
-          hari_tanggal_izin: 'Selasa s.d. Rabu, 8 – 9 Desember 2026',
-          waktu_izin: 'Pukul 07.30 WIB s.d. Selesai (Seluruh Jam Pelajaran)',
-          penutup_izin: 'Sehubungan dengan hal tersebut, kami mohon kepada Bapak/Ibu Guru pengajar agar berkenan memberikan izin dispensasi kehadiran serta kesempatan ujian/tugas susulan kepada siswa yang bersangkutan.'
-        }
-      },
-
-      aktif_belajar: {
-        id: 'aktif_belajar',
-        name: 'Surat Keterangan Aktif Belajar',
-        shortName: 'Ket. Aktif Belajar',
-        category: 'Kesiswaan',
-        code: 'SKAB',
-        icon: 'graduation-cap',
-        signatureMode: 'single',
-        fields: [
-          { id: 'nama_siswa', label: 'Nama Lengkap Siswa', type: 'text', placeholder: 'Contoh: Siti Nurhaliza' },
-          { id: 'nis_nisn', label: 'NIS / NISN', type: 'text', placeholder: 'Contoh: 232408045 / 0119283746' },
-          { id: 'ttl_siswa', label: 'Tempat, Tanggal Lahir', type: 'text', placeholder: 'Contoh: Tanjung Batu, 12 Mei 2012' },
-          { id: 'jenis_kelamin', label: 'Jenis Kelamin', type: 'text', placeholder: 'Contoh: Perempuan' },
-          { id: 'kelas_siswa', label: 'Kelas / Tingkat', type: 'text', placeholder: 'Contoh: IX (Sembilan) / XII IPS 2' },
-          { id: 'tahun_pelajaran', label: 'Tahun Pelajaran', type: 'text', placeholder: 'Contoh: 2026/2027' },
-          { id: 'nama_ortu', label: 'Nama Orang Tua / Wali', type: 'text', placeholder: 'Contoh: Bapak Abdul Rahman' },
-          { id: 'alamat_siswa', label: 'Alamat Lengkap', type: 'text', placeholder: 'Contoh: Desa Talang Pangeran, Kec. Pemulutan Barat, Kab. Ogan Ilir' },
-          { id: 'keperluan', label: 'Keperluan Surat', type: 'text', placeholder: 'Contoh: pengajuan Program Indonesia Pintar (PIP) / tunjangan anak' }
-        ],
-        sampleData: {
-          nama_siswa: 'Siti Nurhaliza',
-          nis_nisn: '242508045 / 0129384756',
-          ttl_siswa: 'Ogan Ilir, 14 Mei 2012',
-          jenis_kelamin: 'Perempuan',
-          kelas_siswa: 'IX B (Sembilan B)',
-          tahun_pelajaran: '2026/2027',
-          nama_ortu: 'Bapak Abdul Rahman',
-          alamat_siswa: 'Desa Talang Pangeran, Kec. Pemulutan Barat, Kab. Ogan Ilir, Sumatera Selatan',
-          keperluan: 'persyaratan administrasi pengajuan Program Indonesia Pintar (PIP) dan kelengkapan berkas kependudukan'
-        }
-      },
-
-      panggilan_ortu: {
-        id: 'panggilan_ortu',
-        name: 'Surat Panggilan Orang Tua / Wali',
-        shortName: 'Panggilan Orang Tua',
-        category: 'Bimbingan & Kesiswaan',
-        code: 'PGL-ORTU',
-        icon: 'phone-call',
-        signatureMode: 'walikelas_mudir',
-        fields: [
-          { id: 'sifat_surat', label: 'Sifat Surat', type: 'text', placeholder: 'Contoh: Penting' },
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: -' },
-          { id: 'perihal', label: 'Perihal', type: 'text', placeholder: 'Contoh: Panggilan Orang Tua / Wali Siswa' },
-          { id: 'nama_ortu', label: 'Nama Orang Tua / Wali Siswa', type: 'text', placeholder: 'Contoh: Bapak/Ibu Orang Tua / Wali dari Muhammad Farhan' },
-          { id: 'alamat_ortu', label: 'Alamat / Tempat', type: 'text', placeholder: 'Contoh: Tempat' },
-          { id: 'nama_siswa', label: 'Nama Siswa', type: 'text', placeholder: 'Contoh: Muhammad Farhan' },
-          { id: 'kelas_siswa', label: 'Kelas', type: 'text', placeholder: 'Contoh: X (Sepuluh) / VIII B' },
-          { id: 'hari_tanggal', label: 'Hari / Tanggal Pertemuan', type: 'text', placeholder: 'Contoh: Kamis, 10 Desember 2026' },
-          { id: 'waktu', label: 'Waktu Pertemuan', type: 'text', placeholder: 'Contoh: Pukul 09.30 WIB' },
-          { id: 'tempat_pertemuan', label: 'Tempat Pertemuan', type: 'text', placeholder: 'Contoh: Ruang Bimbingan Konseling (BK) / Ruang Guru' },
-          { id: 'menghadap_kepada', label: 'Menghadap Kepada', type: 'text', placeholder: 'Contoh: Wali Kelas & Guru Bimbingan Konseling (BK)' },
-          { id: 'keperluan_panggilan', label: 'Keperluan / Pokok Pembahasan', type: 'textarea', rows: 2, placeholder: 'Contoh: Konsultasi perkembangan belajar dan kedisiplinan kehadiran siswa...' }
-        ],
-        sampleData: {
-          sifat_surat: 'Penting',
-          lampiran: '-',
-          perihal: 'Panggilan Orang Tua / Wali Siswa',
-          nama_ortu: 'Bapak/Ibu Orang Tua / Wali dari Muhammad Farhan',
-          alamat_ortu: 'Tempat',
-          nama_siswa: 'Muhammad Farhan',
-          kelas_siswa: 'VIII B (Delapan B)',
-          hari_tanggal: 'Kamis, 10 Desember 2026',
-          waktu: 'Pukul 09.30 WIB',
-          tempat_pertemuan: 'Ruang Guru / Ruang Bimbingan Konseling (BK)',
-          menghadap_kepada: 'Wali Kelas VIII B & Koordinator Kesiswaan',
-          keperluan_panggilan: 'Konsultasi dan koordinasi bersama terkait perkembangan prestasi akademik, kehadiran belajar, serta pembinaan kedisiplinan siswa di sekolah/madrasah.'
-        }
-      },
-
-      tugas_guru: {
-        id: 'tugas_guru',
-        name: 'Surat Tugas Guru / Tenaga Pendidik',
-        shortName: 'Surat Tugas Guru',
-        category: 'Kepegawaian',
-        code: 'STG-GR',
-        icon: 'award',
-        signatureMode: 'single',
-        fields: [
-          { id: 'dasar_tugas', label: 'Dasar Penugasan', type: 'textarea', rows: 2, placeholder: 'Contoh: Surat Undangan MGMP / Dinas Pendidikan / Program Kerja Sekolah...' },
-          { id: 'nama_guru', label: 'Nama Lengkap Guru (beserta Gelar)', type: 'text', placeholder: 'Contoh: Ust. Muhammad Awwabien, S.Pd' },
-          { id: 'nip_nuptk', label: 'NIP / NUPTK / NIG (Kosongkan/strip jika tidak ada)', type: 'text', placeholder: 'Contoh: 199408172020121004 atau -' },
-          { id: 'pangkat_gol', label: 'Jabatan / Guru Mata Pelajaran', type: 'text', placeholder: 'Contoh: Guru Mata Pelajaran Pendidikan Agama Islam / Wali Kelas' },
-          { id: 'uraian_tugas', label: 'Uraian / Nama Kegiatan Tugas', type: 'textarea', rows: 2, placeholder: 'Contoh: Mengikuti Kegiatan Bimbingan Teknis Implementasi Kurikulum Merdeka...' },
-          { id: 'hari_tanggal_tugas', label: 'Hari / Tanggal Pelaksanaan', type: 'text', placeholder: 'Contoh: Jumat – Sabtu, 11 – 12 Desember 2026' },
-          { id: 'waktu_tugas', label: 'Waktu', type: 'text', placeholder: 'Contoh: Pukul 08.00 WIB s.d. Selesai' },
-          { id: 'tempat_tugas', label: 'Tempat / Lokasi Tugas', type: 'text', placeholder: 'Contoh: Aula Dinas Pendidikan Kab. Ogan Ilir' },
-          { id: 'catatan_laporan', label: 'Ketentuan Pelaporan', type: 'textarea', rows: 2, placeholder: 'Contoh: Setelah melaksanakan tugas agar segera melaporkan hasilnya kepada Kepala Sekolah/Madrasah.' }
-        ],
-        sampleData: {
-          dasar_tugas: 'Surat Undangan Musyawarah Guru Mata Pelajaran (MGMP) Nomor: 042/MGMP-PAI/XII/2026 tentang Workshop Penyusunan Perangkat Ajar Deep Learning.',
-          nama_guru: 'Ust. Muhammad Awwabien, S.Pd',
-          nip_nuptk: '-',
-          pangkat_gol: 'Guru Mata Pelajaran & Koordinator Kurikulum',
-          uraian_tugas: 'Menghadiri dan berperan aktif sebagai peserta dalam kegiatan Workshop Penyusunan Modul Ajar Berbasis Deep Learning dan Asesmen Digital.',
-          hari_tanggal_tugas: 'Jumat, 11 Desember 2026',
-          waktu_tugas: 'Pukul 08.00 WIB s.d. Selesai',
-          tempat_tugas: 'Aula Pusat Layanan Pendidikan Kabupaten Ogan Ilir',
-          catatan_laporan: 'Setelah melaksanakan surat tugas ini, agar menyampaikan laporan tertulis dan perangkat hasil kegiatan kepada Kepala Sekolah/Mudir.'
-        }
-      },
-
-      undangan_walimurid: {
-        id: 'undangan_walimurid',
-        name: 'Surat Undangan Wali Murid / Orang Tua',
-        shortName: 'Undangan Wali Murid',
-        category: 'Hubungan Masyarakat',
-        code: 'UND-WM',
-        icon: 'users',
-        signatureMode: 'single',
-        fields: [
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: -' },
-          { id: 'perihal', label: 'Perihal Undangan', type: 'text', placeholder: 'Contoh: Undangan Pertemuan Wali Murid & Pembagian Rapor Semester Ganjil' },
-          { id: 'nama_penerima', label: 'Kepada Yth.', type: 'text', placeholder: 'Contoh: Bapak/Ibu Orang Tua / Wali Murid Kelas VII, VIII, dan IX' },
-          { id: 'tempat_penerima', label: 'Tempat', type: 'text', placeholder: 'Contoh: Tempat' },
-          { id: 'paragraf_pembuka', label: 'Kalimat Pengantar', type: 'textarea', rows: 2, placeholder: 'Kalimat pembuka undangan wali murid...' },
-          { id: 'hari_tanggal', label: 'Hari / Tanggal', type: 'text', placeholder: 'Contoh: Sabtu, 19 Desember 2026' },
-          { id: 'waktu', label: 'Waktu', type: 'text', placeholder: 'Contoh: Pukul 08.30 WIB s.d. Selesai' },
-          { id: 'tempat_kegiatan', label: 'Tempat', type: 'text', placeholder: 'Contoh: Aula Utama Yayasan Darul Muttaqien' },
-          { id: 'acara_agenda', label: 'Acara / Agenda Pertemuan', type: 'text', placeholder: 'Contoh: Sosialisasi Program Semester Genap & Pengambilan Rapor Hasil Belajar Siswa' },
-          { id: 'catatan_walimurid', label: 'Catatan Penting bagi Wali Murid', type: 'textarea', rows: 2, placeholder: 'Contoh: Mohon hadir tepat waktu dan tidak diwakilkan.' }
-        ],
-        sampleData: {
-          lampiran: '-',
-          perihal: 'Undangan Pertemuan Wali Murid & Pembagian Rapor Semester Ganjil',
-          nama_penerima: 'Bapak/Ibu Orang Tua / Wali Murid Seluruh Jenjang',
-          tempat_penerima: 'Tempat',
-          paragraf_pembuka: 'Assalamu’alaikum Warahmatullahi Wabarakatuh. Teriring doa semoga Bapak/Ibu senantiasa dalam lindungan Allah SWT dan sukses dalam menjalankan aktivitas sehari-hari.',
-          hari_tanggal: 'Sabtu, 19 Desember 2026',
-          waktu: 'Pukul 08.30 WIB s.d. Selesai',
-          tempat_kegiatan: 'Aula Utama Yayasan Darul Muttaqien Talang Pangeran',
-          acara_agenda: 'Silaturahmi Komite Sekolah, Evaluasi Program Belajar, & Pengambilan Buku Rapor Semester Ganjil TP 2026/2027',
-          catatan_walimurid: 'Mengingat pentingnya informasi pendidikan putra-putri Bapak/Ibu, dimohon kehadiran orang tua/wali secara langsung (tidak diwakilkan) dan berpakaian sopan.'
-        }
-      },
-
-      keterangan_kelulusan: {
-        id: 'keterangan_kelulusan',
-        name: 'Surat Keterangan Kelulusan (SKL)',
-        shortName: 'Ket. Kelulusan (SKL)',
-        category: 'Akademik & Kelulusan',
-        code: 'SKL',
-        icon: 'scroll-text',
-        signatureMode: 'single',
-        fields: [
-          { id: 'dasar_kelulusan', label: 'Dasar Keputusan Kelulusan', type: 'textarea', rows: 2, placeholder: 'Contoh: Berdasarkan Rapat Dewan Guru tentang Penentuan Kelulusan Tahun Pelajaran 2026/2027...' },
-          { id: 'nama_siswa', label: 'Nama Lengkap Siswa', type: 'text', placeholder: 'Contoh: Zahra Aulia Khairunnisa' },
-          { id: 'ttl_siswa', label: 'Tempat, Tanggal Lahir', type: 'text', placeholder: 'Contoh: Kayuagung, 22 Oktober 2008' },
-          { id: 'nama_ortu', label: 'Nama Orang Tua / Wali', type: 'text', placeholder: 'Contoh: Bapak H. Syamsul Bahri' },
-          { id: 'nis_nisn', label: 'NIS / NISN', type: 'text', placeholder: 'Contoh: 232410012 / 0087451239' },
-          { id: 'nomor_peserta', label: 'Nomor Peserta Ujian', type: 'text', placeholder: 'Contoh: 26-04-11-0012-8' },
-          { id: 'jurusan_kelas', label: 'Program / Kelas Akhir', type: 'text', placeholder: 'Contoh: Kelas XII / Tingkat Akhir Madrasah' },
-          { id: 'status_kelulusan', label: 'Status Kelulusan', type: 'text', placeholder: 'Contoh: LULUS' },
-          { id: 'nilai_rata', label: 'Nilai Rata-rata Ujian / Ijazah', type: 'text', placeholder: 'Contoh: 88,45 (Delapan Puluh Delapan Koma Empat Lima)' },
-          { id: 'catatan_skl', label: 'Keterangan Berlaku SKL', type: 'textarea', rows: 2, placeholder: 'Contoh: Surat Keterangan Kelulusan ini berlaku sementara sampai diterbitkannya Ijazah asli.' }
-        ],
-        sampleData: {
-          dasar_kelulusan: 'Berdasarkan kriteria kelulusan satuan pendidikan serta hasil Rapat Pleno Dewan Guru Yayasan Darul Muttaqien pada tanggal 5 Mei 2026, Kepala Sekolah/Madrasah menerangkan bahwa:',
-          nama_siswa: 'Zahra Aulia Khairunnisa',
-          ttl_siswa: 'Kayuagung, 22 Oktober 2008',
-          nama_ortu: 'Bapak H. Syamsul Bahri',
-          nis_nisn: '232410012 / 0087451239',
-          nomor_peserta: '02-114-0012-8',
-          jurusan_kelas: 'Kelas XII (Dua Belas)',
-          status_kelulusan: 'L U L U S',
-          nilai_rata: '88,45 (Predikat: Sangat Baik)',
-          catatan_skl: 'Surat Keterangan Kelulusan ini bersifat sementara dan dapat dipergunakan untuk pendaftaran pendidikan ke jenjang yang lebih tinggi hingga diterbitkannya Ijazah asli.'
-        }
-      },
-
-      rekomendasi_siswa: {
-        id: 'rekomendasi_siswa',
-        name: 'Surat Rekomendasi Siswa',
-        shortName: 'Rekomendasi Siswa',
-        category: 'Kesiswaan & Prestasi',
-        code: 'REK-SIS',
-        icon: 'thumbs-up',
-        signatureMode: 'single',
-        fields: [
-          { id: 'nama_siswa', label: 'Nama Lengkap Siswa', type: 'text', placeholder: 'Contoh: Naufal Ibadurrahman' },
-          { id: 'nis_nisn', label: 'NIS / NISN', type: 'text', placeholder: 'Contoh: 242511029 / 0098123411' },
-          { id: 'ttl_siswa', label: 'Tempat, Tanggal Lahir', type: 'text', placeholder: 'Contoh: Palembang, 03 Maret 2010' },
-          { id: 'kelas_siswa', label: 'Kelas', type: 'text', placeholder: 'Contoh: XI (Sebelas)' },
-          { id: 'tujuan_rekomendasi', label: 'Tujuan / Program Rekomendasi', type: 'text', placeholder: 'Contoh: Pendaftaran Beasiswa Prestasi / Seleksi Olimpiade / Duta Pelajar' },
-          { id: 'alasan_rekomendasi', label: 'Uraian Pertimbangan & Prestasi Siswa', type: 'textarea', rows: 3, placeholder: 'Jelaskan sikap, prestasi akademik/non-akademik, dan kelayakan siswa...' },
-          { id: 'penutup_rekomendasi', label: 'Kalimat Penutup', type: 'textarea', rows: 2, placeholder: 'Contoh: Demikian surat rekomendasi ini dibuat untuk dipergunakan sebagaimana mestinya.' }
-        ],
-        sampleData: {
-          nama_siswa: 'Naufal Ibadurrahman',
-          nis_nisn: '242511029 / 0098123411',
-          ttl_siswa: 'Palembang, 03 Maret 2010',
-          kelas_siswa: 'XI (Sebelas)',
-          tujuan_rekomendasi: 'Seleksi Beasiswa Pelajar Berprestasi dan Kepemimpinan Muda Tahun 2026',
-          alasan_rekomendasi: 'Selama menempuh pendidikan di lembaga kami, yang bersangkutan menunjukkan prestasi akademik yang sangat baik (peringkat 3 besar kelas), aktif dalam organisasi kesiswaan (OSIS/Rohis), memiliki akhlak terpuji, disiplin tinggi, serta tidak pernah melakukan pelanggaran tata tertib sekolah.',
-          penutup_rekomendasi: 'Oleh karena itu, kami memberikan rekomendasi penuh kepada siswa tersebut untuk mengikuti program yang dimaksud. Demikian surat rekomendasi ini dibuat dengan sebenarnya.'
-        }
-      },
-
-      pemberitahuan_kegiatan: {
-        id: 'pemberitahuan_kegiatan',
-        name: 'Surat Pemberitahuan Kegiatan Sekolah',
-        shortName: 'Pemberitahuan Kegiatan',
-        category: 'Administrasi Umum',
-        code: 'PBT-KEG',
-        icon: 'megaphone',
-        signatureMode: 'single',
-        fields: [
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: 1 (satu) lembar jadwal kegiatan' },
-          { id: 'perihal', label: 'Perihal Pemberitahuan', type: 'text', placeholder: 'Contoh: Pemberitahuan Pelaksanaan Class Meeting & Libur Semester Ganjil' },
-          { id: 'nama_penerima', label: 'Kepada Yth.', type: 'text', placeholder: 'Contoh: Bapak/Ibu Orang Tua / Wali Siswa' },
-          { id: 'tempat_penerima', label: 'Tempat', type: 'text', placeholder: 'Contoh: Tempat' },
-          { id: 'latar_kegiatan', label: 'Pengantar / Dasar Kegiatan', type: 'textarea', rows: 2, placeholder: 'Contoh: Sehubungan dengan telah selesainya Penilaian Akhir Semester (PAS) Ganjil...' },
-          { id: 'nama_kegiatan', label: 'Nama Kegiatan', type: 'text', placeholder: 'Contoh: Pekan Olahraga & Seni Antar Kelas (Class Meeting) dan Libur Semester' },
-          { id: 'waktu_pelaksanaan', label: 'Hari / Tanggal Pelaksanaan', type: 'text', placeholder: 'Contoh: Senin s.d. Kamis, 14 – 17 Desember 2026' },
-          { id: 'tempat_kegiatan', label: 'Tempat / Lokasi', type: 'text', placeholder: 'Contoh: Lingkungan Kampus Yayasan Darul Muttaqien' },
-          { id: 'ketentuan_kegiatan', label: 'Rincian Informasi / Ketentuan Bagi Siswa', type: 'textarea', rows: 3, placeholder: 'Tuliskan poin-poin ketentuan pakaian, jadwal masuk kembali, dll...' }
-        ],
-        sampleData: {
-          lampiran: '-',
-          perihal: 'Pemberitahuan Kegiatan Class Meeting, Pembagian Rapor, & Libur Semester Ganjil',
-          nama_penerima: 'Bapak/Ibu Orang Tua / Wali Siswa',
-          tempat_penerima: 'Tempat',
-          latar_kegiatan: 'Assalamu’alaikum Warahmatullahi Wabarakatuh. Sehubungan dengan telah berakhirnya pelaksanaan Ujian Akhir Semester (UAS) Ganjil Tahun Pelajaran 2026/2027, bersama ini kami sampaikan jadwal kegiatan akhir semester sebagai berikut:',
-          nama_kegiatan: 'Pekan Kreativitas Santri (Class Meeting) & Libur Akhir Semester Ganjil',
-          waktu_pelaksanaan: 'Senin, 14 Desember 2026 s.d. Sabtu, 2 Januari 2027',
-          tempat_kegiatan: 'Lingkungan Sekolah / Madrasah Darul Muttaqien',
-          ketentuan_kegiatan: '1. Tanggal 14 – 17 Desember 2026: Kegiatan Class Meeting (siswa hadir mengenakan seragam olahraga).\n2. Tanggal 19 Desember 2026: Pembagian Rapor Semester Ganjil kepada Orang Tua/Wali.\n3. Tanggal 21 Desember 2026 – 2 Januari 2027: Libur Semester Ganjil.\n4. Senin, 4 Januari 2027: Kegiatan Belajar Mengajar (KBM) Semester Genap dimulai kembali seperti biasa.'
-        }
-      },
-
-      undangan: {
-        id: 'undangan',
-        name: 'Surat Undangan Rapat Dewan Guru',
-        shortName: 'Undangan Rapat',
-        category: 'Administrasi Umum',
-        code: 'UND',
-        icon: 'calendar-check',
-        signatureMode: 'single',
-        fields: [
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: 1 (satu) lembar atau -' },
-          { id: 'perihal', label: 'Perihal', type: 'text', placeholder: 'Contoh: Undangan Rapat Koordinasi Dewan Asatidz' },
-          { id: 'nama_penerima', label: 'Nama / Pihak Penerima', type: 'text', placeholder: 'Contoh: Bapak/Ibu Dewan Guru & Pengurus Madrasah' },
-          { id: 'tempat_penerima', label: 'Tempat / Kedudukan Penerima', type: 'text', placeholder: 'Contoh: Tempat' },
-          { id: 'paragraf_pembuka', label: 'Paragraf Pembuka', type: 'textarea', rows: 2, placeholder: 'Kalimat pengantar undangan...' },
-          { id: 'hari_tanggal', label: 'Hari / Tanggal Pelaksanaan', type: 'text', placeholder: 'Contoh: Senin, 14 Desember 2026' },
-          { id: 'waktu', label: 'Waktu Pelaksanaan', type: 'text', placeholder: 'Contoh: Pukul 14.00 WIB s.d. Selesai' },
-          { id: 'tempat_kegiatan', label: 'Tempat Pelaksanaan', type: 'text', placeholder: 'Contoh: Ruang Majelis Guru Darul Muttaqien' },
-          { id: 'agenda', label: 'Agenda Rapat', type: 'text', placeholder: 'Contoh: Evaluasi Pembelajaran & Persiapan Pembagian Rapor' },
-          { id: 'catatan_tambahan', label: 'Catatan / Penutup Tambahan', type: 'textarea', rows: 2, placeholder: 'Contoh: Mengingat pentingnya acara ini, dimohon hadir tepat waktu.' }
-        ],
-        sampleData: {
-          lampiran: '-',
-          perihal: 'Undangan Rapat Evaluasi & Persiapan Pembagian Rapor',
-          nama_penerima: 'Bapak/Ibu Dewan Guru & Staf Administrasi',
-          tempat_penerima: 'Tempat',
-          paragraf_pembuka: 'Assalamu’alaikum Warahmatullahi Wabarakatuh. Semoga Allah SWT senantiasa melimpahkan rahmat dan taufik-Nya kepada kita dalam menjalankan amanah pendidikan.',
-          hari_tanggal: 'Senin, 14 Desember 2026',
-          waktu: '14.00 WIB s.d. Selesai',
-          tempat_kegiatan: 'Ruang Majelis Guru Darul Muttaqien',
-          agenda: 'Evaluasi Ujian Semester Ganjil, Rekap Nilai Rapor, & Persiapan Semester Genap',
-          catatan_tambahan: 'Mengingat pentingnya agenda rapat tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat pada waktunya.'
-        }
-      },
-
-      tugas: {
-        id: 'tugas',
-        name: 'Surat Tugas Umum / Staf',
-        shortName: 'Surat Tugas Umum',
-        category: 'Kepegawaian',
-        code: 'STG',
-        icon: 'briefcase',
-        signatureMode: 'single',
-        fields: [
-          { id: 'dasar_tugas', label: 'Dasar Penugasan', type: 'textarea', rows: 2, placeholder: 'Contoh: Program Kerja Sekolah/Madrasah Tahun Pelajaran 2026/2027' },
-          { id: 'nama_pegawai', label: 'Nama Pegawai / Staf Ditugaskan', type: 'text', placeholder: 'Contoh: Ust. Muhammad Awwabien, S.Pd' },
-          { id: 'jabatan_pegawai', label: 'Jabatan / Amanah Tugas', type: 'text', placeholder: 'Contoh: Operator Sekolah / Staf Tata Usaha' },
-          { id: 'maksud_tugas', label: 'Maksud / Uraian Tugas', type: 'textarea', rows: 2, placeholder: 'Contoh: Melakukan sinkronisasi data EMIS / Dapodik...' },
-          { id: 'waktu_tugas', label: 'Hari / Tanggal Tugas', type: 'text', placeholder: 'Contoh: Rabu, 16 Desember 2026' },
-          { id: 'lokasi_tugas', label: 'Lokasi / Tempat Tujuan', type: 'text', placeholder: 'Contoh: Kantor Kementerian Agama / Dinas Pendidikan Kab. Ogan Ilir' },
-          { id: 'ketentuan_pelaporan', label: 'Ketentuan Pelaporan', type: 'textarea', rows: 2, placeholder: 'Contoh: Setelah melaksanakan tugas agar menyampaikan laporan kepada Pimpinan.' }
-        ],
-        sampleData: {
-          dasar_tugas: 'Program Kerja Tata Usaha dan Pengelolaan Sistem Informasi Pendidikan Tahun Pelajaran 2026/2027.',
-          nama_pegawai: 'Ust. Muhammad Awwabien, S.Pd',
-          jabatan_pegawai: 'Operator Data & Staf Administrasi Sekolah',
-          maksud_tugas: 'Melakukan verifikasi, validasi, dan pemutakhiran data peserta didik serta pendidik pada sistem pendataan pendidikan kabupaten.',
-          waktu_tugas: 'Rabu, 16 Desember 2026',
-          lokasi_tugas: 'Kantor Kementerian Agama / Dinas Pendidikan Kabupaten Ogan Ilir',
-          ketentuan_pelaporan: 'Setelah selesai melaksanakan tugas ini, agar menyampaikan laporan hasil kegiatan kepada Kepala Sekolah/Mudir.'
-        }
-      },
-
-      keterangan: {
-        id: 'keterangan',
-        name: 'Surat Keterangan Umum',
-        shortName: 'Ket. Umum Santri',
-        category: 'Kesiswaan',
-        code: 'SKT',
-        icon: 'file-badge',
-        signatureMode: 'single',
-        fields: [
-          { id: 'nama_subjek', label: 'Nama Lengkap Siswa / Santri', type: 'text', placeholder: 'Contoh: Aisyah Putri Ramadhani' },
-          { id: 'kelas_subjek', label: 'Kelas / Marhalah', type: 'text', placeholder: 'Contoh: Kelas V (Lima)' },
-          { id: 'ttl_subjek', label: 'Tempat, Tanggal Lahir', type: 'text', placeholder: 'Contoh: Ogan Ilir, 18 Agustus 2015' },
-          { id: 'nama_ortu', label: 'Nama Orang Tua / Wali', type: 'text', placeholder: 'Contoh: Bapak Sulaiman' },
-          { id: 'alamat_subjek', label: 'Alamat Tempat Tinggal', type: 'text', placeholder: 'Contoh: Desa Talang Pangeran, Kec. Pemulutan Barat' },
-          { id: 'isi_keterangan', label: 'Isi Keterangan Resmi', type: 'textarea', rows: 3, placeholder: 'Jelaskan isi keterangan...' },
-          { id: 'tujuan_keterangan', label: 'Keperluan Surat Keterangan', type: 'text', placeholder: 'Contoh: kelengkapan administrasi kependudukan' }
-        ],
-        sampleData: {
-          nama_subjek: 'Aisyah Putri Ramadhani',
-          kelas_subjek: 'Kelas V (Lima)',
-          ttl_subjek: 'Ogan Ilir, 18 Agustus 2015',
-          nama_ortu: 'Bapak Sulaiman',
-          alamat_subjek: 'Desa Talang Pangeran, Kec. Pemulutan Barat, Kab. Ogan Ilir',
-          isi_keterangan: 'Adalah benar merupakan peserta didik yang berkelakuan baik, tidak pernah terlibat pelanggaran tata tertib, dan aktif mengikuti kegiatan pendidikan di lembaga kami.',
-          tujuan_keterangan: 'kelengkapan administrasi dan persyaratan pendaftaran lomba keagamaan'
-        }
-      },
-
-      permohonan: {
-        id: 'permohonan',
-        name: 'Surat Permohonan',
-        shortName: 'Surat Permohonan',
-        category: 'Administrasi Umum',
-        code: 'PRM',
-        icon: 'send',
-        signatureMode: 'single',
-        fields: [
-          { id: 'lampiran', label: 'Lampiran', type: 'text', placeholder: 'Contoh: 1 (satu) berkas proposal' },
-          { id: 'perihal', label: 'Perihal Permohonan', type: 'text', placeholder: 'Contoh: Permohonan Bantuan Sarana Pendidikan' },
-          { id: 'nama_penerima', label: 'Kepada Yth. (Nama / Jabatan)', type: 'text', placeholder: 'Contoh: Pimpinan Instansi / Donatur' },
-          { id: 'tempat_penerima', label: 'Kota / Alamat Penerima', type: 'text', placeholder: 'Contoh: Tempat' },
-          { id: 'latar_belakang', label: 'Latar Belakang Permohonan', type: 'textarea', rows: 3, placeholder: 'Jelaskan maksud pengajuan permohonan...' },
-          { id: 'rincian_permohonan', label: 'Rincian / Detail yang Dimohonkan', type: 'textarea', rows: 3, placeholder: 'Tuliskan rincian permohonan...' },
-          { id: 'penutup_harapan', label: 'Kalimat Harapan / Konfirmasi', type: 'textarea', rows: 2, placeholder: 'Contoh: Besar harapan kami agar permohonan ini dapat dikabulkan.' }
-        ],
-        sampleData: {
-          lampiran: '1 (satu) berkas',
-          perihal: 'Permohonan Dukungan Kegiatan Peringatan Hari Besar Islam & Imtihan',
-          nama_penerima: 'Bapak/Ibu Dermawan & Wali Santri',
-          tempat_penerima: 'Tempat',
-          latar_belakang: 'Dalam rangka meningkatkan semangat belajar dan syiar Islam di lingkungan Yayasan Darul Muttaqien, kami bermaksud menyelenggarakan kegiatan Imtihan Akhir Semester dan Haflah Akhirussanah.',
-          rincian_permohonan: 'Sehubungan dengan hal tersebut, kami mengajukan permohonan partisipasi dan dukungan moril maupun materil demi kelancaran acara yang insya Allah akan dilaksanakan pada:\nHari/Tanggal : Minggu, 27 Desember 2026\nWaktu : Pukul 08.00 WIB s.d. Selesai\nTempat : Halaman Yayasan Darul Muttaqien Talang Pangeran',
-          penutup_harapan: 'Besar harapan kami Bapak/Ibu berkenan memberikan dukungan demi suksesnya kegiatan pendidikan tersebut.'
-        }
-      }
-    };
-
-    // =========================================================================
-    // 2. STATE APLIKASI & DATABASE SURAT
-    // =========================================================================
+    // Registry yang akan diisi secara penuh dari ./templates.html
+    const TEMPLATES = {};
+    let externalBuildLetterBodyHtml = null;
 
     const EMBEDDED_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAAKMWlDQ1BJQ0MgUHJvZmlsZQAAeJydlndUU9kWh8+9N71QkhCKlNBraFICSA29SJEuKjEJEErAkAAiNkRUcERRkaYIMijggKNDkbEiioUBUbHrBBlE1HFwFBuWSWStGd+8ee/Nm98f935rn73P3Wfvfda6AJD8gwXCTFgJgAyhWBTh58WIjYtnYAcBDPAAA2wA4HCzs0IW+EYCmQJ82IxsmRP4F726DiD5+yrTP4zBAP+flLlZIjEAUJiM5/L42VwZF8k4PVecJbdPyZi2NE3OMErOIlmCMlaTc/IsW3z2mWUPOfMyhDwZy3PO4mXw5Nwn4405Er6MkWAZF+cI+LkyviZjg3RJhkDGb+SxGXxONgAoktwu5nNTZGwtY5IoMoIt43kA4EjJX/DSL1jMzxPLD8XOzFouEiSniBkmXFOGjZMTi+HPz03ni8XMMA43jSPiMdiZGVkc4XIAZs/8WRR5bRmyIjvYODk4MG0tbb4o1H9d/JuS93aWXoR/7hlEH/jD9ld+mQ0AsKZltdn6h21pFQBd6wFQu/2HzWAvAIqyvnUOfXEeunxeUsTiLGcrq9zcXEsBn2spL+jv+p8Of0NffM9Svt3v5WF485M4knQxQ143bmZ6pkTEyM7icPkM5p+H+B8H/nUeFhH8JL6IL5RFRMumTCBMlrVbyBOIBZlChkD4n5r4D8P+pNm5lona+BHQllgCpSEaQH4eACgqESAJe2Qr0O99C8ZHA/nNi9GZmJ37z4L+fVe4TP7IFiR/jmNHRDK4ElHO7Jr8WgI0IABFQAPqQBvoAxPABLbAEbgAD+ADAkEoiARxYDHgghSQAUQgFxSAtaAYlIKtYCeoBnWgETSDNnAYdIFj4DQ4By6By2AE3AFSMA6egCnwCsxAEISFyBAVUod0IEPIHLKFWJAb5AMFQxFQHJQIJUNCSAIVQOugUqgcqobqoWboW+godBq6AA1Dt6BRaBL6FXoHIzAJpsFasBFsBbNgTzgIjoQXwcnwMjgfLoK3wJVwA3wQ7oRPw5fgEVgKP4GnEYAQETqiizARFsJGQpF4JAkRIauQEqQCaUDakB6kH7mKSJGnyFsUBkVFMVBMlAvKHxWF4qKWoVahNqOqUQdQnag+1FXUKGoK9RFNRmuizdHO6AB0LDoZnYsuRlegm9Ad6LPoEfQ4+hUGg6FjjDGOGH9MHCYVswKzGbMb0445hRnGjGGmsVisOtYc64oNxXKwYmwxtgp7EHsSewU7jn2DI+J0cLY4X1w8TogrxFXgWnAncFdwE7gZvBLeEO+MD8Xz8MvxZfhGfA9+CD+OnyEoE4wJroRIQiphLaGS0EY4S7hLeEEkEvWITsRwooC4hlhJPEQ8TxwlviVRSGYkNimBJCFtIe0nnSLdIr0gk8lGZA9yPFlM3kJuJp8h3ye/UaAqWCoEKPAUVivUKHQqXFF4pohXNFT0VFysmK9YoXhEcUjxqRJeyUiJrcRRWqVUo3RU6YbStDJV2UY5VDlDebNyi/IF5UcULMWI4kPhUYoo+yhnKGNUhKpPZVO51HXURupZ6jgNQzOmBdBSaaW0b2iDtCkVioqdSrRKnkqNynEVKR2hG9ED6On0Mvph+nX6O1UtVU9Vvuom1TbVK6qv1eaoeajx1UrU2tVG1N6pM9R91NPUt6l3qd/TQGmYaYRr5Grs0Tir8XQObY7LHO6ckjmH59zWhDXNNCM0V2ju0xzQnNbS1vLTytKq0jqj9VSbru2hnaq9Q/uE9qQOVcdNR6CzQ+ekzmOGCsOTkc6oZPQxpnQ1df11Jbr1uoO6M3rGelF6hXrtevf0Cfos/ST9Hfq9+lMGOgYhBgUGrQa3DfGGLMMUw12G/YavjYyNYow2GHUZPTJWMw4wzjduNb5rQjZxN1lm0mByzRRjyjJNM91tetkMNrM3SzGrMRsyh80dzAXmu82HLdAWThZCiwaLG0wS05OZw2xljlrSLYMtCy27LJ9ZGVjFW22z6rf6aG1vnW7daH3HhmITaFNo02Pzq62ZLde2xvbaXPJc37mr53bPfW5nbse322N3055qH2K/wb7X/oODo4PIoc1h0tHAMdGx1vEGi8YKY21mnXdCO3k5rXY65vTW2cFZ7HzY+RcXpkuaS4vLo3nG8/jzGueNueq5clzrXaVuDLdEt71uUnddd457g/sDD30PnkeTx4SnqWeq50HPZ17WXiKvDq/XbGf2SvYpb8Tbz7vEe9CH4hPlU+1z31fPN9m31XfKz95vhd8pf7R/kP82/xsBWgHcgOaAqUDHwJWBfUGkoAVB1UEPgs2CRcE9IXBIYMj2kLvzDecL53eFgtCA0O2h98KMw5aFfR+OCQ8Lrwl/GGETURDRv4C6YMmClgWvIr0iyyLvRJlESaJ6oxWjE6Kbo1/HeMeUx0hjrWJXxl6K04gTxHXHY+Oj45vipxf6LNy5cDzBPqE44foi40V5iy4s1licvvj4EsUlnCVHEtGJMYktie85oZwGzvTSgKW1S6e4bO4u7hOeB28Hb5Lvyi/nTyS5JpUnPUp2Td6ePJninlKR8lTAFlQLnqf6p9alvk4LTduf9ik9Jr09A5eRmHFUSBGmCfsytTPzMoezzLOKs6TLnJftXDYlChI1ZUPZi7K7xTTZz9SAxESyXjKa45ZTk/MmNzr3SJ5ynjBvYLnZ8k3LJ/J9879egVrBXdFboFuwtmB0pefK+lXQqqWrelfrry5aPb7Gb82BtYS1aWt/KLQuLC98uS5mXU+RVtGaorH1futbixWKRcU3NrhsqNuI2ijYOLhp7qaqTR9LeCUXS61LK0rfb+ZuvviVzVeVX33akrRlsMyhbM9WzFbh1uvb3LcdKFcuzy8f2x6yvXMHY0fJjpc7l+y8UGFXUbeLsEuyS1oZXNldZVC1tep9dUr1SI1XTXutZu2m2te7ebuv7PHY01anVVda926vYO/Ner/6zgajhop9mH05+x42Rjf2f836urlJo6m06cN+4X7pgYgDfc2Ozc0tmi1lrXCrpHXyYMLBy994f9Pdxmyrb6e3lx4ChySHHn+b+O31w0GHe4+wjrR9Z/hdbQe1o6QT6lzeOdWV0iXtjusePhp4tLfHpafje8vv9x/TPVZzXOV42QnCiaITn07mn5w+lXXq6enk02O9S3rvnIk9c60vvG/wbNDZ8+d8z53p9+w/ed71/LELzheOXmRd7LrkcKlzwH6g4wf7HzoGHQY7hxyHui87Xe4Znjd84or7ldNXva+euxZw7dLI/JHh61HXb95IuCG9ybv56Fb6ree3c27P3FlzF3235J7SvYr7mvcbfjT9sV3qID0+6j068GDBgztj3LEnP2X/9H686CH5YcWEzkTzI9tHxyZ9Jy8/Xvh4/EnWk5mnxT8r/1z7zOTZd794/DIwFTs1/lz0/NOvm1+ov9j/0u5l73TY9P1XGa9mXpe8UX9z4C3rbf+7mHcTM7nvse8rP5h+6PkY9PHup4xPn34D94Tz+6TMXDkAAAD/UExURQAAAAGaTAyiTf30AJe6HTWoPQC/P061NPnSAe7rBK/WF2y2KwacSKa+GvDOBIrJItXjDAGaSnbCKCWmQcXdEZnOHgB/P5zRHQCNV0OrOD6wOY64IbrFFAB/fwCZMwecSQCaTQCkTwCyVgD/f5LQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACxAI3QAAABAdFJOUwD+/v/8/wT//////4v+////eP////8E///9//v/AgWjTI3/Av8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADDc1RZAAALlElEQVR42u2di3rbqBKAA3QyYWgCCyiS3Xa7u6fv/4xnBsm27Ojq2Im+3dImcWRJ/B5gmAsiDw+3LI8PX7/yt82W14c/tP6Df2y0PDKfUkz4uGG+5+fNEha+Ly8vXzZK2PI9KfW0TcLXjg+gI3zdpvzg6Qm2KMMTn3NbJOzxKbVBwjO+DRK+nvP1CV83KL/NyfD1Ld+mZPg4xLchGY7wbYZwlG8jhBN8myB8neLbwEh5nOb7dBnO8t2X8Mfj6+NEeX38c56vT/jn3P1+3PwjLODrE962/O/hr7+/TpefS/hOhD9nbvf3X1zpKv/2Hz1TFvGdCGfKP+v8aQbUu29fpsq374v4OsLvMzfb6fWAX56ep8syvpZw5lZPX64BfJ6peLeMTwh3M2c8Xwn49DJVlvIJ4fSNrgZ8ganOrVaUqdvAy/WAaxBQuVopCKAJ5Pfll74DcGktHpQzOhnfZKtUCEpbErEt+2h3BoyolPVqb6CJJhqWHhog5lRZfvlkQNTKGtcQy8wwKJlKFTKbWKxGDqmkPxFQm9iQMQ4Mg0buga3MnNmLHDHwIRXokwA1spRYdM5GU1lUtjoCRivsQYWqcPIB+HhAb42JXH3SBtCYusmBm7M0qpIeGGywhuQ1K5L28EcC6sAy86bILdQNsrictGcrKXQKLbDKycwWrC9D5oMlyHUXfeKt/FcpDZzT8DvMhsG4jwcEqRSNNKqGiW7K3aB8go/vgyyaRgbDjKoDzZ/BdzqJ8CMAfew0jPeTff+kK225TWJ9RB8BWHVY3mRYMVd7m9G6D2niTnAaV+AhKyVEVucK010BqZL5zOzUypK8RmtzN7juCMjmAFnuTajWF5ARLZB3beJoRGfQNYBs5MjYTxTv2ge9ceq6AsSMjjuI1fcBBIrpNEauQjSsadzlJ7wZIBlrAtvO/mrAFNgbYPMLA9wDMLHdx9oiq/cUnp95bqZ0lz7I97YI+C5A5GYQpwrvMkisieqdxRU87shwa8DUKYr3Fmi7s7uxBMEWk2nWv1jmZwb2qU6+1FWAPy4AAyWeqnaps5g9l1qUjo4xQsL94JhFSC4WdwRruSK2QwOC8RTYBj8H/LEG8M+Hn/pbDxDYLjZ0tNy1y6zRjOUJpRhRXF8+94uSoxBqYr2ECsR94bM9HCejQNVJGwjgN/2TK10XH//eBzRkqMGeZaxjkFpD1NoXxPK6x2+ptibv2EotdDWcOdNg67M++H1VpP0Qv989nQZf8KJmzzVGqZpHZTogWi/rZkRgoWI82qVou49xqWx8z75+2q3LBYzkZ8gE/WZ2LfVnPCE6sfxK49Kua9uMb3WNZRkHd13GZyz/kXDQzmtF5IBllasi00CChwcBD1wWLXnUV+ZTBvg0IKKLw1OItChD2lgQ69zDs8N4A7G5FYRD7RtMEVMctZZ7iKE0LuaCl8emRRcyEXm3Pq832L6i94OfslJacdmYnMy0HV7ACQ+ADQa+SK+V4cj48MZbmDFGW0SXUnnJMp2cthvWrM74tbnR8fy5sUv8NhFbi2f8XOQu2wvDdYEMJ/KXcJqZxj3fFk2+wqxRkcIbw2OWcJRPhKEXmAnQ4lnj588Ve2Fl9naMTweJ68Z5O1WGSpHf1PA49gi5c7rw4icJR/P73kb+N+8plVnt8EVp7tPUQc7zi1cRjPe/7Js8XyGIamHxkfRE+efmTH9Wg2/DIKMynBgf3F4WmznxtVgiEbTty+nPlOyqVQQTfNpaNjDd5LBMuRNbG1WiBULUY4p1kHB6/Ysn1llTWoanDyvNm/WFPKdG/ij+AOHc+o1GBty4LFqr5azDo20PWZx2npYRzvHtvXdTzWuDyC+4i6NyzI43cwxBroN5wpn1QzxBcOuF8YTE9Jw2+m4kqtiR0rNrlubkVyKO2i6YHG5YzmQ4s/6leEqNp7uAwNic01tv81Wr55eJ9Qdo2YJKdHPAlGRuDGlincPLs2J/fg4Q2vF4c0Ax0yfm7BPgXBNr9kcQkr5566KjcS3Ua+LHRYuwMCwkZGftfI4jmLIgqwWD5HWekDvL0ia2pPLZuSO9VxfpYVCzamaBDOPiLgixDgr7el1jHHZOaEx6q6cStgQcDtseGtT5KET0AtgzHhlwxJQMYxPh2skYjfVx2PZAjBeRtwJY9cx5jX446pms9oO+wXpzhisdiZ3zO5GBuOgjTtAM2G/ikWwxm+ns8C92TGYnPIyDhkwkx41IQCsBQezvULnljtPsSMHj8UudiMGHacC3iVGNoFcY1LNGzY5OviRr7l7DQNW3WcYA3+R+PC7RL0tl6LLNMeljPyN/Csmdj9ERwARFG/ZSLJlH3s0cY1EIOYejLsR2ctBegYOicI91jQHuKciYh3gWzLmciq8OLWDtXXwTznCsHpmVASHkEUCWeguYc4LISuko+4YILyJm7wnONHyz5LCzkUufd5hpD8gS1N7Zrv0uAbll2yaWEKhmbdpmYpF2ya4OzUyMFF0bqg55MBcVcTUJgsdfURa9YWSGLiHSB0zeGdjLIKkiF5dDt7YLgzGXsZmFIcxhGYrWOjpFrP+5rTByx49cjfXIM6GL6KKTNgw9zYdoQehVaI3KDAfNDPx5c7omCDwsQ+oNuWAjqjKm23HdvbKBDyYlU51qQ79JAJP8pqPqlqv2pg5HerX8Fs0psubNic8YwuE7f/OYxJGMMYh5UNrPc7/jJnbGAIW22JFs5HvD/OeGnEOdDV2UTJWxJEkx9nhNrosmQTLJBRN4KjwU/W6+WQs2xoQD9qG3RQ/xADlat8j9TFXzKfrVj+4MpMLOTE1ZRSTaZrg21uCHjoaSAvOz4eC1qbCBZOKFDHkmRR67N3Kk1icT36Zjh2xV7mG3A1yZjn2b0H57V56d/e0A1ya0165EvwXgw2/A34C/Ae8EmCS6pQ4uhVie2L7mL4CeYyorsrB7p8TEsJzstNpjZ0liWfoqd3QgcaayovW9gM6E1qUL4h+ViDWV1freqN4aeLZpFZr2kLcpSGrCl++gihGTrM3lHC33sGzqsqIv8eX3AloJHyUFVlwPNkYbqSOUZx7qU3SKjRmhV1Vol56X50taA9BZeVJCyMEg8MW2jX3IowB4Cwlqqa2hYg97Ex21ZLJS/wRI2QKd3jkCsuxCcVpKHJ4tL6OjGGvsD2Zb0jk3AlS2kmeWvMmSk6BWgn1ALiEOASbj9nK9uDRZAH0LaMDW9jZNzI3KNqDkqqVux+Jks6+5kCA5k7Gc0JwDdt2WO0hEG0sTN03D3BrLQ0XvlyCJCSqPeqFBHhlskWrJphpqyHynLsZLlEwFpuRZTd0HlMHgTNoZysbogwSdllXLtwCEmmTlc42tm+HFC2V7kLKkXms6ALI3Wu+1PCNU3uGToOStta7FfuVLuIv6QHykXBXleJKTtqWo4b881SWeK9jQVzwJyEM4PE1oeZyliIX9ZHGD25MSO8ByLGqNLkm0LqVyjpzq5Fy4yzpqTxmzR/+LynNpGEgCMzwC9kZFghiJUE6SvJkFj/SrQop8SWYl2QSUiQ5y7VmRYt/9vB1gQk8RYsEA+V0Wz5NkVpH1RySZmr2ropdcSfRR7Rw58Y51RZpHiFzjGoqssu8HiJCQBZl5XFfMmsE3rGEqCaczhG9icJgDn5i92+VYY6KAKbD8Suzf84zkM90HsKpJmqyKVJEj0Rz8w2cWHf9A8rFiQCGIvvJgIUeJsWOVyPtIckSa2FcRWcb3AIQokTZuXwmAS39KKAHr6JLYVzxuopOD8pYMJwUedIzc7DJ4+Guviy/PI0afZVd+W9SfCfgxKxRe/r0P4W9+G4Pp8ukbQWx9K42tb0ay7e1cNr8hzua3FPpXbMr0ydta3YLw0zdX2/rWatvfnG772/ttf4PE7W8xuf1NOre/zen2N4rd/la729+sePvbPW9/w+ztbzm+/U3bt7/t/fb/cMD2//TC9v94xV3+/Mf/AR+gAvNysrd+AAAAAElFTkSuQmCC";
-    const EMBEDDED_STEMPEL_URI = "data:image/png;base64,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";
 
     const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzcUwJObOFa7P8H9MiYfgNEMQi7quJU1SCxBoztnHA_zu8dZ_F2lQir9VJfFn27bUNQ/exec';
     const GS_URL_STORAGE_KEY = 'gensurat_dm_gas_url_v1';
 
     let currentTemplateId = 'izin_siswa';
+    let currentPaperSize = 'A4'; // 'A4' | 'F4'
     let sequenceCounter = 1;
     let formDataStore = {};
     let currentZoom = 0.85;
@@ -1150,9 +762,9 @@
     ];
 
     // =========================================================================
-    // 3. INISIALISASI SAAT HALAMAN DIMUAT
+    // 2. INISIALISASI & PEMUATAN FILE TURUNAN templates.html
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       const dateInput = document.getElementById('doc-tanggal-raw');
       const today = new Date();
       const yyyy = today.getFullYear();
@@ -1160,22 +772,66 @@
       const dd = String(today.getDate()).padStart(2, '0');
       dateInput.value = `${yyyy}-${mm}-${dd}`;
 
-      Object.keys(TEMPLATES).forEach(key => {
-        formDataStore[key] = { ...TEMPLATES[key].sampleData };
-      });
-
       initGasUrlField();
       initSuratDatabaseHeader();
-
-      renderTemplateSelector();
-      selectTemplate('izin_siswa', false);
+      setPaperSize('A4', false);
       fitZoomToContainer();
       if (window.lucide) lucide.createIcons();
+
+      await loadTemplatesFromExternalFile();
 
       if (getGasUrl()) {
         loadFromGoogleSheets();
       }
     });
+
+    async function loadTemplatesFromExternalFile() {
+      try {
+        const response = await fetch(TEMPLATES_FILE_URL, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const htmlText = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlText, 'text/html');
+
+        // Ekstrak definisi JSON/JS dari <script type="application/json" id="gensurat-templates-data">
+        // atau <script id="gensurat-templates-script"> di dalam templates.html
+        const jsonScript = doc.querySelector('#gensurat-templates-data');
+        if (jsonScript && jsonScript.textContent.trim()) {
+          const parsedTemplates = JSON.parse(jsonScript.textContent);
+          Object.assign(TEMPLATES, parsedTemplates);
+        }
+
+        const logicScript = doc.querySelector('#gensurat-template-renderer');
+        if (logicScript && logicScript.textContent.trim()) {
+          const factoryFn = new Function(`${logicScript.textContent}\nreturn typeof buildTemplateBodyHtml === 'function' ? buildTemplateBodyHtml : null;`);
+          externalBuildLetterBodyHtml = factoryFn();
+        }
+
+        const templateKeys = Object.keys(TEMPLATES);
+        if (templateKeys.length === 0) {
+          throw new Error('Tidak ada template yang ditemukan di templates.html');
+        }
+
+        templateKeys.forEach(key => {
+          formDataStore[key] = { ...(TEMPLATES[key].sampleData || {}) };
+        });
+
+        const initialId = TEMPLATES['izin_siswa'] ? 'izin_siswa' : templateKeys[0];
+        renderTemplateSelector();
+        selectTemplate(initialId, false);
+      } catch (err) {
+        console.error('Gagal memuat templates.html:', err);
+        document.getElementById('template-category-badge').textContent = 'Error';
+        document.getElementById('template-selector-grid').innerHTML = `
+          <div class="col-span-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 leading-relaxed">
+            <strong>Gagal memuat ${escapeHtml(TEMPLATES_FILE_URL)}.</strong> Pastikan file <code>templates.html</code> berada di folder yang sama pada repository GitHub / server web Anda.
+          </div>
+        `;
+        showToast('Gagal memuat templates.html');
+      }
+    }
 
     window.addEventListener('resize', () => {
       if (window.innerWidth >= 1024) {
@@ -1185,7 +841,7 @@
     });
 
     // =========================================================================
-    // 4. NAVIGASI TEMPLATE & RENDER FORMULIR DINAMIS
+    // 3. NAVIGASI TEMPLATE & RENDER FORMULIR DINAMIS
     // =========================================================================
     function renderTemplateSelector() {
       const container = document.getElementById('template-selector-grid');
@@ -1195,9 +851,9 @@
       const filtered = Object.values(TEMPLATES).filter(tpl => {
         if (!keyword) return true;
         return (
-          tpl.name.toLowerCase().includes(keyword) ||
-          tpl.shortName.toLowerCase().includes(keyword) ||
-          tpl.category.toLowerCase().includes(keyword)
+          (tpl.name || '').toLowerCase().includes(keyword) ||
+          (tpl.shortName || '').toLowerCase().includes(keyword) ||
+          (tpl.category || '').toLowerCase().includes(keyword)
         );
       });
 
@@ -1221,11 +877,11 @@
           <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
             isActive ? 'bg-emerald-850 text-gold-400' : 'bg-slate-100 text-emerald-850'
           }">
-            <i data-lucide="${tpl.icon}" class="w-4 h-4"></i>
+            <i data-lucide="${tpl.icon || 'file-text'}" class="w-4 h-4"></i>
           </div>
           <div class="min-w-0">
-            <div class="text-xs font-semibold truncate">${tpl.shortName}</div>
-            <div class="text-[10px] truncate ${isActive ? 'text-emerald-200' : 'text-slate-400'}">${tpl.category}</div>
+            <div class="text-xs font-semibold truncate">${escapeHtml(tpl.shortName || tpl.name)}</div>
+            <div class="text-[10px] truncate ${isActive ? 'text-emerald-200' : 'text-slate-400'}">${escapeHtml(tpl.category || 'Umum')}</div>
           </div>
         `;
         container.appendChild(btn);
@@ -1237,10 +893,11 @@
     }
 
     function selectTemplate(templateId, showFeedback = false) {
+      if (!TEMPLATES[templateId]) return;
       currentTemplateId = templateId;
       const tpl = TEMPLATES[templateId];
 
-      document.getElementById('template-category-badge').textContent = tpl.category;
+      document.getElementById('template-category-badge').textContent = tpl.category || 'Umum';
       document.getElementById('dynamic-form-title').textContent = `Formulir: ${tpl.name}`;
 
       renderTemplateSelector();
@@ -1256,14 +913,15 @@
     function renderDynamicFields() {
       const tpl = TEMPLATES[currentTemplateId];
       const container = document.getElementById('dynamic-fields-container');
+      if (!tpl) return;
       const currentValues = formDataStore[currentTemplateId] || {};
 
       container.innerHTML = '';
 
-      tpl.fields.forEach(field => {
+      (tpl.fields || []).forEach(field => {
         const wrapper = document.createElement('div');
         const val = currentValues[field.id] ?? '';
-        const labelHtml = `<label for="fld-${field.id}" class="block text-xs font-semibold text-slate-700 mb-1">${field.label}</label>`;
+        const labelHtml = `<label for="fld-${field.id}" class="block text-xs font-semibold text-slate-700 mb-1">${escapeHtml(field.label)}</label>`;
 
         if (field.type === 'textarea') {
           wrapper.innerHTML = `
@@ -1271,7 +929,7 @@
             <textarea
               id="fld-${field.id}"
               rows="${field.rows || 3}"
-              placeholder="${escapeHtmlAttr(field.placeholder)}"
+              placeholder="${escapeHtmlAttr(field.placeholder || '')}"
               oninput="handleFieldInput('${field.id}', this.value)"
               class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-850/30 focus:border-emerald-850 leading-relaxed"
             >${escapeHtml(val)}</textarea>
@@ -1284,7 +942,7 @@
               min="0"
               id="fld-${field.id}"
               value="${escapeHtmlAttr(val)}"
-              placeholder="${escapeHtmlAttr(field.placeholder)}"
+              placeholder="${escapeHtmlAttr(field.placeholder || '')}"
               oninput="handleFieldInput('${field.id}', this.value)"
               class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-850/30 focus:border-emerald-850"
             />
@@ -1296,7 +954,7 @@
               type="text"
               id="fld-${field.id}"
               value="${escapeHtmlAttr(val)}"
-              placeholder="${escapeHtmlAttr(field.placeholder)}"
+              placeholder="${escapeHtmlAttr(field.placeholder || '')}"
               oninput="handleFieldInput('${field.id}', this.value)"
               class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-850/30 focus:border-emerald-850"
             />
@@ -1314,18 +972,21 @@
       formDataStore[currentTemplateId][fieldId] = value;
       syncAndRender();
     }
-function fillSampleData() {
+
+    function fillSampleData() {
       const tpl = TEMPLATES[currentTemplateId];
-      formDataStore[currentTemplateId] = { ...tpl.sampleData };
+      if (!tpl) return;
+      formDataStore[currentTemplateId] = { ...(tpl.sampleData || {}) };
       renderDynamicFields();
       syncAndRender();
-      showToast(`Contoh data "${tpl.shortName}" berhasil dimuat`);
+      showToast(`Contoh data "${tpl.shortName || tpl.name}" berhasil dimuat`);
     }
 
     function resetCurrentForm() {
       const tpl = TEMPLATES[currentTemplateId];
+      if (!tpl) return;
       formDataStore[currentTemplateId] = {};
-      tpl.fields.forEach(f => {
+      (tpl.fields || []).forEach(f => {
         formDataStore[currentTemplateId][f.id] = '';
       });
       renderDynamicFields();
@@ -1334,10 +995,11 @@ function fillSampleData() {
     }
 
     // =========================================================================
-    // 5. GENERATOR NOMOR SURAT & FORMAT TANGGAL INDONESIA
+    // 4. GENERATOR NOMOR SURAT & FORMAT TANGGAL INDONESIA
     // =========================================================================
     function generateNomorSurat() {
       const tpl = TEMPLATES[currentTemplateId];
+      if (!tpl) return;
       const rawDate = document.getElementById('doc-tanggal-raw').value;
       let monthIdx = new Date().getMonth();
       let year = new Date().getFullYear();
@@ -1350,7 +1012,7 @@ function fillSampleData() {
 
       const seqStr = String(sequenceCounter).padStart(3, '0');
       const bulanRomawi = BULAN_ROMAWI[monthIdx] || 'XII';
-      const nomor = `${seqStr}/${tpl.code}/DM/${bulanRomawi}/${year}`;
+      const nomor = `${seqStr}/${tpl.code || 'SRT'}/DM/${bulanRomawi}/${year}`;
       document.getElementById('doc-nomor-surat').value = nomor;
     }
 
@@ -1362,7 +1024,7 @@ function fillSampleData() {
     }
 
     function formatTanggalIndo(rawDateStr) {
-      if (!rawDateStr || !rawDateStr.includes('-')) return '07 Desember 2026';
+      if (!rawDateStr || !rawDateStr.includes('-')) return '11 Desember 2026';
       const [y, m, d] = rawDateStr.split('-').map(Number);
       const namaBulan = BULAN_ID[(m - 1)] || 'Desember';
       return `${String(d).padStart(2, '0')} ${namaBulan} ${y}`;
@@ -1374,8 +1036,44 @@ function fillSampleData() {
     }
 
     // =========================================================================
-    // 6. SINKRONISASI & RENDER PRATINJAU KERTAS A4 REAL-TIME
+    // 5. SINKRONISASI & RENDER PRATINJAU KERTAS A4 / F4 REAL-TIME
     // =========================================================================
+    function setPaperSize(size, notify = true) {
+      const normalized = (String(size).toUpperCase() === 'F4') ? 'F4' : 'A4';
+      currentPaperSize = normalized;
+
+      const selectEl = document.getElementById('doc-paper-size');
+      if (selectEl && selectEl.value !== normalized) {
+        selectEl.value = normalized;
+      }
+
+      const paperEl = document.getElementById('a4-document');
+      const dimLabel = document.getElementById('paper-dimension-label');
+      const printStyleEl = document.getElementById('dynamic-print-page-style');
+
+      if (paperEl) {
+        paperEl.classList.remove('size-a4', 'size-f4');
+        paperEl.classList.add(normalized === 'F4' ? 'size-f4' : 'size-a4');
+      }
+
+      if (normalized === 'F4') {
+        if (dimLabel) dimLabel.innerHTML = '(F4 / Folio &bull; 215mm &times; 330mm)';
+        if (printStyleEl) {
+          printStyleEl.textContent = `@page { size: 215mm 330mm portrait; margin: 0; }`;
+        }
+      } else {
+        if (dimLabel) dimLabel.innerHTML = '(A4 &bull; 210mm &times; 297mm)';
+        if (printStyleEl) {
+          printStyleEl.textContent = `@page { size: A4 portrait; margin: 0; }`;
+        }
+      }
+
+      fitZoomToContainer();
+      if (notify) {
+        showToast(`Ukuran kertas diatur ke ${normalized}`);
+      }
+    }
+
     function handleKelasChange() {
       const kelas = document.getElementById('cfg-pilih-kelas').value;
       const waliInput = document.getElementById('cfg-nama-walikelas');
@@ -1411,355 +1109,38 @@ function fillSampleData() {
 
       // 2. Siapkan Variabel Umum
       const tpl = TEMPLATES[currentTemplateId];
+      if (!tpl) return;
+
       const data = formDataStore[currentTemplateId] || {};
       const nomorSurat = document.getElementById('doc-nomor-surat').value || '-';
       const rawDate = document.getElementById('doc-tanggal-raw').value;
       const tanggalIndo = formatTanggalIndo(rawDate);
       const kotaTerbit = document.getElementById('cfg-kota-terbit').value || 'Talang Pangeran';
       const namaBendahara = document.getElementById('cfg-nama-bendahara').value || 'Dziada';
+      const namaMudir = document.getElementById('cfg-nama-mudir').value || 'Yuharman, S. Pd';
 
-      const bodyContainer = document.getElementById('prev-body-container');
-      bodyContainer.innerHTML = buildLetterBodyHtml(currentTemplateId, data, {
+      const ctx = {
         nomorSurat,
         tanggalIndo,
         kotaTerbit,
+        paperSize: currentPaperSize,
         namaLembaga: `${subLembaga} ${namaLembaga}`,
         subLembaga: `${subLembaga} ${namaLembaga}`,
-        namaBendahara
-      });
+        namaBendahara,
+        namaMudir,
+        escapeHtml,
+        formatRupiah
+      };
+
+      const bodyContainer = document.getElementById('prev-body-container');
+      if (typeof externalBuildLetterBodyHtml === 'function') {
+        bodyContainer.innerHTML = externalBuildLetterBodyHtml(currentTemplateId, data, ctx);
+      } else {
+        bodyContainer.innerHTML = '';
+      }
 
       // 3. Render Blok Tanda Tangan
       renderSignatureBlock(tpl.signatureMode, kotaTerbit, tanggalIndo);
-    }
-
-    function buildLetterBodyHtml(tplId, d, ctx) {
-      const e = (v) => escapeHtml(v || '-');
-      const nl = (v) => escapeHtml(v || '').replace(/\n/g, '<br>');
-
-      // Helper Kepala Surat Resmi (Nomor, Lampiran, Perihal + Tanggal Kanan)
-      const renderHeaderSuratBiasa = (sifat = '') => `
-        <div class="flex justify-between items-start mb-4">
-          <table class="meta-table" style="width: 65%;">
-            <tr><td class="meta-label" style="width:85px;">Nomor</td><td class="meta-colon">:</td><td>${e(ctx.nomorSurat)}</td></tr>
-            ${sifat ? `<tr><td class="meta-label" style="width:85px;">Sifat</td><td class="meta-colon">:</td><td>${e(sifat)}</td></tr>` : ''}
-            <tr><td class="meta-label" style="width:85px;">Lampiran</td><td class="meta-colon">:</td><td>${e(d.lampiran || '-')}</td></tr>
-            <tr><td class="meta-label" style="width:85px;">Perihal</td><td class="meta-colon">:</td><td class="font-bold">${e(d.perihal)}</td></tr>
-          </table>
-          <div class="text-right shrink-0">${e(ctx.kotaTerbit)}, ${e(ctx.tanggalIndo)}</div>
-        </div>
-      `;
-
-      // Helper Judul Surat Keterangan / Tugas
-      const renderJudulTengah = (judul) => `
-        <div class="text-center my-4">
-          <div class="font-bold text-[13pt] underline tracking-wide uppercase">${e(judul)}</div>
-          <div class="text-[11pt] mt-0.5">Nomor: ${e(ctx.nomorSurat)}</div>
-        </div>
-      `;
-
-      switch (tplId) {
-        case 'tunggakan': {
-          const jmlMinggu = Math.max(0, parseInt(d.jumlah_minggu, 10) || 0);
-          const nominalMingguan = jmlMinggu * 10000;
-          let rowsHtml = '';
-          let noUrut = 1;
-          let totalSemua = nominalMingguan;
-
-          rowsHtml += `
-            <tr>
-              <td class="text-center">${noUrut++}</td>
-              <td>Iuran Mingguan Santri (@ Rp10.000)</td>
-              <td>${e(d.keterangan_mingguan || `${jmlMinggu} Minggu × Rp10.000`)}</td>
-              <td class="text-right font-semibold">${formatRupiah(nominalMingguan)}</td>
-            </tr>
-          `;
-
-          const barisLain = (d.keuangan_lainnya || '').split('\n').filter(line => line.trim() !== '');
-          barisLain.forEach(line => {
-            const parts = line.split('|').map(s => s.trim());
-            const itemNama = parts[0] || 'Biaya Administrasi';
-            const itemNominal = parseInt((parts[1] || '0').replace(/\D/g, ''), 10) || 0;
-            const itemKet = parts[2] || '-';
-            totalSemua += itemNominal;
-
-            rowsHtml += `
-              <tr>
-                <td class="text-center">${noUrut++}</td>
-                <td>${e(itemNama)}</td>
-                <td>${e(itemKet)}</td>
-                <td class="text-right font-semibold">${formatRupiah(itemNominal)}</td>
-              </tr>
-            `;
-          });
-
-          return `
-            ${renderHeaderSuratBiasa()}
-            <div class="mb-4">
-              <div>Kepada Yth.</div>
-              <div class="font-bold">${e(d.nama_wali_santri)}</div>
-              <div>Di Tempat</div>
-            </div>
-            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-            <p class="doc-justify mb-3">
-              Dengan hormat, teriring doa semoga Bapak/Ibu senantiasa dalam lindungan Allah SWT dan diberikan kelancaran rezeki. Bersama surat ini kami sampaikan rekapitulasi administrasi keuangan santri pada periode <strong>${e(d.periode_rekap)}</strong> atas nama:
-            </p>
-            <table class="meta-table mb-3 ml-4">
-              <tr><td class="meta-label">Nama Santri</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_santri)}</td></tr>
-              <tr><td class="meta-label">Kelas / Marhalah</td><td class="meta-colon">:</td><td>${e(d.kelas_santri)}</td></tr>
-            </table>
-            <table class="finance-table">
-              <thead>
-                <tr>
-                  <th style="width:36px;">No</th>
-                  <th>Jenis Kewajiban / Iuran</th>
-                  <th>Keterangan Rincian</th>
-                  <th style="width:120px;">Jumlah</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-                <tr class="bg-slate-100 font-bold">
-                  <td colspan="3" class="text-right">TOTAL KEWAJIBAN ADMINISTRASI</td>
-                  <td class="text-right">${formatRupiah(totalSemua)}</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="doc-justify mb-2">
-              Sehubungan dengan hal tersebut, kami mohon kiranya Bapak/Ibu dapat menyelesaikan administrasi dimaksud selambat-lambatnya pada hari <strong>${e(d.batas_pembayaran)}</strong>.
-            </p>
-            <p class="doc-justify mb-3 text-[10.5pt]">${nl(d.catatan_pembayaran)}</p>
-            <p class="doc-justify">Demikian pemberitahuan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-          `;
-        }
-
-        case 'izin_siswa':
-          return `
-            ${renderHeaderSuratBiasa()}
-            <div class="mb-4">
-              <div>Kepada Yth.</div>
-              <div class="font-bold">${e(d.nama_penerima)}</div>
-              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
-            </div>
-            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-            <p class="doc-justify mb-3">
-              Dengan hormat, bersama surat ini Kepala Sekolah/Madrasah menerangkan dan mengajukan permohonan izin dispensasi kehadiran kegiatan belajar mengajar bagi peserta didik di bawah ini:
-            </p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
-              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
-              <tr><td class="meta-label">Kelas</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
-              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.hari_tanggal_izin)}</td></tr>
-              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu_izin)}</td></tr>
-              <tr><td class="meta-label">Keperluan</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.keperluan_izin)}</td></tr>
-            </table>
-            <p class="doc-justify mb-3">${nl(d.penutup_izin)}</p>
-            <p class="doc-justify">Demikian surat izin ini dibuat untuk dapat dipergunakan sebagaimana mestinya. Atas perhatian dan kerja samanya diucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-          `;
-
-        case 'aktif_belajar':
-          return `
-            ${renderJudulTengah('SURAT KETERANGAN AKTIF BELAJAR')}
-            <p class="doc-justify mb-3">
-              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, dengan ini menerangkan dengan sesungguhnya bahwa:
-            </p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
-              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
-              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
-              <tr><td class="meta-label">Jenis Kelamin</td><td class="meta-colon">:</td><td>${e(d.jenis_kelamin)}</td></tr>
-              <tr><td class="meta-label">Kelas / Tingkat</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
-              <tr><td class="meta-label">Tahun Pelajaran</td><td class="meta-colon">:</td><td>${e(d.tahun_pelajaran)}</td></tr>
-              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
-              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_siswa)}</td></tr>
-            </table>
-            <p class="doc-justify mb-3">
-              Adalah benar peserta didik yang terdaftar dan <strong>aktif mengikuti kegiatan belajar mengajar</strong> pada <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong> Tahun Pelajaran ${e(d.tahun_pelajaran)}.
-            </p>
-            <p class="doc-justify mb-3">
-              Surat keterangan ini diberikan kepada yang bersangkutan untuk keperluan <strong>${e(d.keperluan)}</strong>.
-            </p>
-            <p class="doc-justify">Demikian surat keterangan ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.</p>
-          `;
-
-        case 'panggilan_ortu':
-          return `
-            ${renderHeaderSuratBiasa(d.sifat_surat)}
-            <div class="mb-4">
-              <div>Kepada Yth.</div>
-              <div class="font-bold">${e(d.nama_ortu)}</div>
-              <div>Di ${e(d.alamat_ortu || 'Tempat')}</div>
-            </div>
-            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-            <p class="doc-justify mb-3">
-              Dengan hormat, dalam rangka menjalin komunikasi dan sinergi pembinaan pendidikan antara pihak sekolah/madrasah dengan orang tua/wali peserta didik, kami mengharap kehadiran Bapak/Ibu selaku orang tua/wali dari:
-            </p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Siswa</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
-              <tr><td class="meta-label">Kelas</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
-            </table>
-            <p class="mb-2">Pertemuan tersebut insya Allah akan dilaksanakan pada:</p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td class="font-bold">${e(d.hari_tanggal)}</td></tr>
-              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu)}</td></tr>
-              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_pertemuan)}</td></tr>
-              <tr><td class="meta-label">Menghadap Kepada</td><td class="meta-colon">:</td><td>${e(d.menghadap_kepada)}</td></tr>
-              <tr><td class="meta-label">Keperluan</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.keperluan_panggilan)}</td></tr>
-            </table>
-            <p class="doc-justify">Mengingat pentingnya hal tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat pada waktunya. Atas perhatian dan kerja samanya kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-          `;
-
-        case 'tugas_guru':
-          return `
-            ${renderJudulTengah('SURAT TUGAS')}
-            <table class="meta-table mb-3">
-              <tr><td class="meta-label" style="width:90px;">Dasar</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.dasar_tugas)}</td></tr>
-            </table>
-            <div class="text-center font-bold my-3 tracking-widest">MEMERINTAHKAN :</div>
-            <table class="meta-table mb-3 ml-4">
-              <tr><td class="meta-label">Kepada</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_guru)}</td></tr>
-              <tr><td class="meta-label">NIP / NUPTK</td><td class="meta-colon">:</td><td>${e(d.nip_nuptk || '-')}</td></tr>
-              <tr><td class="meta-label">Jabatan / Mapel</td><td class="meta-colon">:</td><td>${e(d.pangkat_gol)}</td></tr>
-            </table>
-            <table class="meta-table mb-3">
-              <tr><td class="meta-label" style="width:90px;">Untuk</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.uraian_tugas)}</td></tr>
-            </table>
-            <table class="meta-table mb-3 ml-4">
-              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.hari_tanggal_tugas)}</td></tr>
-              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu_tugas)}</td></tr>
-              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_tugas)}</td></tr>
-            </table>
-            <p class="doc-justify">${nl(d.catatan_laporan)}</p>
-          `;
-
-        case 'undangan_walimurid':
-        case 'undangan':
-          return `
-            ${renderHeaderSuratBiasa()}
-            <div class="mb-4">
-              <div>Kepada Yth.</div>
-              <div class="font-bold">${e(d.nama_penerima)}</div>
-              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
-            </div>
-            <p class="doc-justify mb-3">${nl(d.paragraf_pembuka)}</p>
-            <p class="doc-justify mb-2">Sehubungan dengan agenda kegiatan lembaga, bersama ini kami mengundang Bapak/Ibu untuk hadir pada:</p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td class="font-bold">${e(d.hari_tanggal)}</td></tr>
-              <tr><td class="meta-label">Waktu</td><td class="meta-colon">:</td><td>${e(d.waktu)}</td></tr>
-              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_kegiatan)}</td></tr>
-              <tr><td class="meta-label">Acara / Agenda</td><td class="meta-colon">:</td><td class="doc-justify font-semibold">${e(d.acara_agenda || d.agenda)}</td></tr>
-            </table>
-            <p class="doc-justify mb-3">${nl(d.catatan_walimurid || d.catatan_tambahan)}</p>
-            <p class="doc-justify">Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadirannya kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-          `;
-
-        case 'keterangan_kelulusan':
-          return `
-            ${renderJudulTengah('SURAT KETERANGAN KELULUSAN')}
-            <p class="doc-justify mb-3">${nl(d.dasar_kelulusan)}</p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
-              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
-              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
-              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
-              <tr><td class="meta-label">Nomor Peserta Ujian</td><td class="meta-colon">:</td><td>${e(d.nomor_peserta)}</td></tr>
-              <tr><td class="meta-label">Kelas / Program</td><td class="meta-colon">:</td><td>${e(d.jurusan_kelas)}</td></tr>
-            </table>
-            <div class="my-4 py-2.5 px-4 border-2 border-black text-center bg-slate-50">
-              <div class="text-[10pt] uppercase tracking-wider">Dinyatakan :</div>
-              <div class="font-bold text-[15pt] tracking-widest my-0.5">${e(d.status_kelulusan || 'L U L U S')}</div>
-              <div class="text-[10.5pt]">Nilai Rata-rata: <strong>${e(d.nilai_rata)}</strong></div>
-            </div>
-            <p class="doc-justify">${nl(d.catatan_skl)}</p>
-          `;
-
-        case 'rekomendasi_siswa':
-          return `
-            ${renderJudulTengah('SURAT REKOMENDASI')}
-            <p class="doc-justify mb-3">
-              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, dengan ini memberikan rekomendasi kepada peserta didik:
-            </p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_siswa)}</td></tr>
-              <tr><td class="meta-label">NIS / NISN</td><td class="meta-colon">:</td><td>${e(d.nis_nisn)}</td></tr>
-              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_siswa)}</td></tr>
-              <tr><td class="meta-label">Kelas</td><td class="meta-colon">:</td><td>${e(d.kelas_siswa)}</td></tr>
-              <tr><td class="meta-label">Program / Tujuan</td><td class="meta-colon">:</td><td class="font-semibold">${e(d.tujuan_rekomendasi)}</td></tr>
-            </table>
-            <p class="doc-justify mb-3">${nl(d.alasan_rekomendasi)}</p>
-            <p class="doc-justify">${nl(d.penutup_rekomendasi)}</p>
-          `;
-
-        case 'pemberitahuan_kegiatan':
-          return `
-            ${renderHeaderSuratBiasa()}
-            <div class="mb-4">
-              <div>Kepada Yth.</div>
-              <div class="font-bold">${e(d.nama_penerima)}</div>
-              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
-            </div>
-            <p class="doc-justify mb-3">${nl(d.latar_kegiatan)}</p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Kegiatan</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_kegiatan)}</td></tr>
-              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.waktu_pelaksanaan)}</td></tr>
-              <tr><td class="meta-label">Tempat</td><td class="meta-colon">:</td><td>${e(d.tempat_kegiatan)}</td></tr>
-            </table>
-            <div class="mb-3">
-              <div class="font-bold mb-1">Rincian Informasi &amp; Ketentuan:</div>
-              <div class="doc-justify pl-2">${nl(d.ketentuan_kegiatan)}</div>
-            </div>
-            <p class="doc-justify">Demikian surat pemberitahuan ini disampaikan. Atas perhatian dan kerja sama Bapak/Ibu kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-          `;
-
-        case 'tugas':
-          return `
-            ${renderJudulTengah('SURAT TUGAS')}
-            <table class="meta-table mb-3">
-              <tr><td class="meta-label" style="width:90px;">Dasar</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.dasar_tugas)}</td></tr>
-            </table>
-            <div class="text-center font-bold my-3 tracking-widest">MENUGASKAN :</div>
-            <table class="meta-table mb-3 ml-4">
-              <tr><td class="meta-label">Nama</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_pegawai)}</td></tr>
-              <tr><td class="meta-label">Jabatan</td><td class="meta-colon">:</td><td>${e(d.jabatan_pegawai)}</td></tr>
-              <tr><td class="meta-label">Maksud Tugas</td><td class="meta-colon">:</td><td class="doc-justify">${nl(d.maksud_tugas)}</td></tr>
-              <tr><td class="meta-label">Hari / Tanggal</td><td class="meta-colon">:</td><td>${e(d.waktu_tugas)}</td></tr>
-              <tr><td class="meta-label">Tempat / Tujuan</td><td class="meta-colon">:</td><td>${e(d.lokasi_tugas)}</td></tr>
-            </table>
-            <p class="doc-justify">${nl(d.ketentuan_pelaporan)}</p>
-          `;
-
-        case 'keterangan':
-          return `
-            ${renderJudulTengah('SURAT KETERANGAN')}
-            <p class="doc-justify mb-3">
-              Yang bertanda tangan di bawah ini, Kepala <strong>${e(ctx.subLembaga || ctx.namaLembaga)}</strong>, menerangkan bahwa:
-            </p>
-            <table class="meta-table mb-3 ml-5">
-              <tr><td class="meta-label">Nama Lengkap</td><td class="meta-colon">:</td><td class="font-bold">${e(d.nama_subjek)}</td></tr>
-              <tr><td class="meta-label">Kelas / Marhalah</td><td class="meta-colon">:</td><td>${e(d.kelas_subjek)}</td></tr>
-              <tr><td class="meta-label">Tempat, Tgl. Lahir</td><td class="meta-colon">:</td><td>${e(d.ttl_subjek)}</td></tr>
-              <tr><td class="meta-label">Nama Orang Tua/Wali</td><td class="meta-colon">:</td><td>${e(d.nama_ortu)}</td></tr>
-              <tr><td class="meta-label">Alamat</td><td class="meta-colon">:</td><td>${e(d.alamat_subjek)}</td></tr>
-            </table>
-            <p class="doc-justify mb-3">${nl(d.isi_keterangan)}</p>
-            <p class="doc-justify">Surat keterangan ini dibuat untuk keperluan <strong>${e(d.tujuan_keterangan)}</strong>. Demikian agar dapat dipergunakan sebagaimana mestinya.</p>
-          `;
-
-        case 'permohonan':
-        default:
-          return `
-            ${renderHeaderSuratBiasa()}
-            <div class="mb-4">
-              <div>Kepada Yth.</div>
-              <div class="font-bold">${e(d.nama_penerima)}</div>
-              <div>Di ${e(d.tempat_penerima || 'Tempat')}</div>
-            </div>
-            <p class="mb-2"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-            <p class="doc-justify mb-3">${nl(d.latar_belakang)}</p>
-            <p class="doc-justify mb-3">${nl(d.rincian_permohonan)}</p>
-            <p class="doc-justify mb-3">${nl(d.penutup_harapan)}</p>
-            <p class="doc-justify">Demikian permohonan ini kami sampaikan. Atas perhatian dan bantuannya kami ucapkan terima kasih. <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
-          `;
-      }
     }
 
     function renderSignatureBlock(mode, kotaTerbit, tanggalIndo) {
@@ -1829,7 +1210,7 @@ function fillSampleData() {
     }
 
     // =========================================================================
-    // 7. DATABASE SURAT & PENGATUR LEBAR KOLOM / TINGGI BARIS
+    // 6. DATABASE SURAT & PENGATUR LEBAR KOLOM / TINGGI BARIS
     // =========================================================================
     function initSuratDatabaseHeader() {
       const colSelect = document.getElementById('db-col-select');
@@ -1851,7 +1232,6 @@ function fillSampleData() {
       const thead = document.getElementById('surat-db-thead');
       const tbody = document.getElementById('surat-db-tbody');
 
-      // Render Header dengan Col-Resizer
       let headHtml = '<tr>';
       SURAT_DB_HEADERS.forEach(col => {
         const w = dbLayoutState.colWidths[col.key] || col.defaultWidth;
@@ -1866,7 +1246,6 @@ function fillSampleData() {
       headHtml += '</tr>';
       thead.innerHTML = headHtml;
 
-      // Render Rows
       if (sampleSuratRows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${SURAT_DB_HEADERS.length}" class="text-center text-slate-400 py-4">Belum ada arsip surat di database.</td></tr>`;
         return;
@@ -2001,7 +1380,7 @@ function fillSampleData() {
     }
 
     // =========================================================================
-    // 8. KONEKSI GOOGLE SHEETS / APPS SCRIPT WEB APP
+    // 7. KONEKSI GOOGLE SHEETS / APPS SCRIPT WEB APP
     // =========================================================================
     function initGasUrlField() {
       const saved = localStorage.getItem(GS_URL_STORAGE_KEY);
@@ -2051,8 +1430,8 @@ function fillSampleData() {
         id_surat: `SRT-${String(sampleSuratRows.length + 1).padStart(3, '0')}`,
         no_surat: document.getElementById('doc-nomor-surat').value,
         tgl_surat: document.getElementById('doc-tanggal-raw').value,
-        jenis_surat: tpl.shortName,
-        perihal: d.perihal || tpl.name,
+        jenis_surat: tpl ? (tpl.shortName || tpl.name) : 'Surat',
+        perihal: d.perihal || (tpl ? tpl.name : 'Perihal'),
         tujuan: d.nama_penerima || d.nama_wali_santri || d.nama_ortu || d.nama_siswa || d.nama_guru || '-',
         penandatangan: document.getElementById('cfg-nama-ttd').value,
         status: 'Tersimpan'
@@ -2082,7 +1461,7 @@ function fillSampleData() {
     }
 
     // =========================================================================
-    // 9. KONTROL ZOOM A4, ACCORDION, TAB MOBILE & CETAK PDF
+    // 8. KONTROL ZOOM A4/F4, ACCORDION, TAB MOBILE & CETAK PDF
     // =========================================================================
     function adjustZoom(delta) {
       currentZoom = Math.max(0.45, Math.min(1.4, Number((currentZoom + delta).toFixed(2))));
@@ -2093,9 +1472,9 @@ function fillSampleData() {
       const area = document.getElementById('preview-scroll-area');
       if (!area) return;
       const availableWidth = area.clientWidth - 48;
-      const a4PixelWidth = 794; // 210mm pada 96dpi
+      const basePixelWidth = currentPaperSize === 'F4' ? 813 : 794; // 215mm vs 210mm pada 96dpi
       if (availableWidth > 200) {
-        currentZoom = Math.max(0.45, Math.min(1.0, Number((availableWidth / a4PixelWidth).toFixed(2))));
+        currentZoom = Math.max(0.45, Math.min(1.0, Number((availableWidth / basePixelWidth).toFixed(2))));
       }
       applyZoom();
     }
