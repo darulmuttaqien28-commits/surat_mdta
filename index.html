@@ -309,7 +309,7 @@
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-lg tracking-tight leading-none">GENSURAT</h1>
             <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40">
-              v2.3 Modular
+              v2.4 Modular
             </span>
           </div>
           <p class="text-xs text-emerald-200/80 mt-0.5 hidden sm:block">Yayasan Darul Muttaqien &bull; Generator Surat &amp; Administrasi Sekolah/Madrasah</p>
@@ -614,7 +614,7 @@
         <div class="flex items-center gap-2 text-xs text-slate-600">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
           <span class="font-medium">Pratinjau Langsung</span>
-          <span id="paper-dimension-label" class="text-slate-400 font-mono">(A4 • 210mm &times; 297mm)</span>
+          <span id="paper-dimension-label" class="text-slate-400 font-mono">(A4 &bull; 210mm &times; 297mm)</span>
         </div>
 
         <div class="flex items-center gap-2">
@@ -715,6 +715,18 @@
 
     const EMBEDDED_LOGO_URI = "data:image/png;base64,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";
 
+    const EMBEDDED_STEMPEL_URI = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="82" fill="none" stroke="#1e3a8a" stroke-width="4" opacity="0.85"/>
+        <circle cx="90" cy="90" r="74" fill="none" stroke="#1e3a8a" stroke-width="1.5" opacity="0.85"/>
+        <circle cx="90" cy="90" r="50" fill="none" stroke="#1e3a8a" stroke-width="2" opacity="0.85"/>
+        <text x="90" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a" letter-spacing="1.5">YAYASAN DARUL MUTTAQIEN</text>
+        <text x="90" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">MDTA</text>
+        <text x="90" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a">TALANG PANGERAN</text>
+        <text x="90" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a" letter-spacing="1">KAB. OGAN KOMERING ILIR</text>
+      </svg>
+    `);
+
     const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzcUwJObOFa7P8H9MiYfgNEMQi7quJU1SCxBoztnHA_zu8dZ_F2lQir9VJfFn27bUNQ/exec';
     const GS_URL_STORAGE_KEY = 'gensurat_dm_gas_url_v1';
 
@@ -786,22 +798,39 @@
     });
 
     async function loadTemplatesFromExternalFile() {
-      try {
-        const response = await fetch(TEMPLATES_FILE_URL, { cache: 'no-store' });
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-        const htmlText = await response.text();
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(htmlText, 'text/html');
+      const candidateUrls = [TEMPLATES_FILE_URL, './template.html'];
+      let loadedHtml = null;
+      let lastError = null;
 
-        // Ekstrak definisi JSON/JS dari <script type="application/json" id="gensurat-templates-data">
-        // atau <script id="gensurat-templates-script"> di dalam templates.html
-        const jsonScript = doc.querySelector('#gensurat-templates-data');
-        if (jsonScript && jsonScript.textContent.trim()) {
-          const parsedTemplates = JSON.parse(jsonScript.textContent);
-          Object.assign(TEMPLATES, parsedTemplates);
+      for (const url of candidateUrls) {
+        try {
+          const response = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+          if (response.ok) {
+            loadedHtml = await response.text();
+            break;
+          } else {
+            lastError = new Error(`${url} -> HTTP ${response.status}`);
+          }
+        } catch (e) {
+          lastError = e;
         }
+      }
+
+      try {
+        if (!loadedHtml) {
+          throw lastError || new Error('File templates.html tidak ditemukan (404)');
+        }
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(loadedHtml, 'text/html');
+
+        // Ekstrak definisi JSON dari <script type="application/json" id="gensurat-templates-data">
+        const jsonScript = doc.querySelector('#gensurat-templates-data');
+        if (!jsonScript || !jsonScript.textContent.trim()) {
+          throw new Error('Tag #gensurat-templates-data tidak ditemukan di templates.html');
+        }
+        const parsedTemplates = JSON.parse(jsonScript.textContent);
+        Object.assign(TEMPLATES, parsedTemplates);
 
         const logicScript = doc.querySelector('#gensurat-template-renderer');
         if (logicScript && logicScript.textContent.trim()) {
@@ -822,14 +851,15 @@
         renderTemplateSelector();
         selectTemplate(initialId, false);
       } catch (err) {
-        console.error('Gagal memuat templates.html:', err);
+        console.error('Detail error GENSURAT:', err);
         document.getElementById('template-category-badge').textContent = 'Error';
         document.getElementById('template-selector-grid').innerHTML = `
-          <div class="col-span-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 leading-relaxed">
-            <strong>Gagal memuat ${escapeHtml(TEMPLATES_FILE_URL)}.</strong> Pastikan file <code>templates.html</code> berada di folder yang sama pada repository GitHub / server web Anda.
+          <div class="col-span-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 leading-relaxed space-y-1">
+            <div><strong>Gagal memuat template:</strong> <code>${escapeHtml(err.message)}</code></div>
+            <div>Pastikan file <code>templates.html</code> sudah ter-deploy di folder yang sama pada GitHub Pages dan buka situs melalui tautan web (bukan <code>file:///</code>).</div>
           </div>
         `;
-        showToast('Gagal memuat templates.html');
+        showToast('Gagal memuat template');
       }
     }
 
